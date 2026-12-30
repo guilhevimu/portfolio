@@ -1,0 +1,32 @@
+name: testes
+on:
+  push:
+    paths: ["vendas/**", "drone/**", ".github/workflows/testes.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vendas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r vendas/requirements.txt
+      - run: python -m pytest -q vendas
+      - name: Refaz o resultado e compara com o gravado
+        working-directory: vendas
+        run: |
+          python modelo.py desenvolvimento && python modelo.py teste && python modelo.py painel
+          python - <<'P'
+          import json, subprocess, numpy as np
+          def chato(o):
+              if isinstance(o, dict): return [x for v in o.values() for x in chato(v)]
+              if isinstance(o, list): return [x for v in o for x in chato(v)]
+              return [o]
+          for a in ("desenvolvimento", "teste", "painel"):
+              novo = chato(json.load(open(f"dados/{a}.json"))); velho = chato(json.loads(subprocess.check_output(["git", "show", f"HEAD:vendas/dados/{a}.json"])))
+              assert len(novo) == len(velho)
+              for x, y in zip(novo, velho): assert x == y if isinstance(x, str) else np.isclose(x, y, atol=1e-6), (a, x, y)
+          print("igual ao gravado")
+          P

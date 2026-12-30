@@ -1,4 +1,4 @@
-"""A quem enviar qual oferta. python modelo.py desenvolvimento | teste"""
+"""A quem enviar qual oferta. python modelo.py desenvolvimento | teste | painel"""
 import hashlib, json, sys, urllib.request
 from pathlib import Path
 import numpy as np
@@ -13,6 +13,7 @@ AQUI = Path(__file__).parent
 FONTE = "https://raw.githubusercontent.com/W-Tran/uplift-modelling/0b9b1787a33a0f67bd66dda6910b08fa67c1564d/data/hillstrom/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv"
 SHA256 = "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece"
 SEMENTE = 2026
+MARCA = '<script id="dados" type="application/json">'
 R = np.round(np.arange(0, 2.01, 0.05), 2)
 BRACOS = ("No E-Mail", "Mens E-Mail", "Womens E-Mail")
 
@@ -97,6 +98,20 @@ def desenvolvimento() -> None:
     (AQUI / "dados" / "desenvolvimento.json").write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n"); print(json.dumps(J, indent=1))
 
 
+def painel() -> None:
+    """Resumo que a página mostra. Só metade de teste, com a oferta já escolhida no desenvolvimento."""
+    esc = json.loads((AQUI / "dados" / "desenvolvimento.json").read_text()); T = json.loads((AQUI / "dados" / "teste.json").read_text()); d = dados(); t = dividir(d); tr, te = d[~t], d[t]
+    k = BRACOS.index(esc["oferta_unica"]); s, n = te[te.a == k], te[te.a == 0]; rng = np.random.default_rng(SEMENTE)
+    cs, cn = (s.spend > 0).to_numpy(float), (n.spend > 0).to_numpy(float); dif = [rng.choice(cs, len(cs)).mean() - rng.choice(cn, len(cn)).mean() for _ in range(2000)]
+    tau = efeitos(esc["escolhido"], variaveis(tr), tr.a.to_numpy(), tr.spend.to_numpy(), variaveis(te)); perfis = []
+    for (m, w, nb), i in te.reset_index(drop=True).groupby(["mens", "womens", "newbie"]).indices.items():
+        perfis.append(dict(masculina=int(m), feminina=int(w), novo=int(nb), parcela=len(i) / len(te), previsto=[float(v) for v in tau[i[0]]]))
+    J = dict(clientes=len(te), compra_com=float(cs.mean()), compra_sem=float(cn.mean()), compra_dif=[float(cs.mean() - cn.mean()), *np.quantile(dif, [0.025, 0.975]).tolist()],
+             gasto_com=float(s.spend.mean()), gasto_sem=float(n.spend.mean()), ticket=float(te.spend[te.spend > 0].mean()), efeito=T["efeito"], perfis=perfis, curva=T["curva"])
+    (AQUI / "dados" / "painel.json").write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n"); p = AQUI / "index.html"; h = p.read_text()
+    i = h.index(MARCA) + len(MARCA); p.write_text(h[:i] + json.dumps(J, ensure_ascii=False, separators=(",", ":")) + h[h.index("</script>", i):]); print(json.dumps({k: v for k, v in J.items() if k != "curva"}, ensure_ascii=False, indent=1))
+
+
 def teste() -> None:
     esc = json.loads((AQUI / "dados" / "desenvolvimento.json").read_text()); d = dados(); t = dividir(d); tr, te = d[~t], d[t].reset_index(drop=True)
     tau = efeitos(esc["escolhido"], variaveis(tr), tr.a.to_numpy(), tr.spend.to_numpy(), variaveis(te)); a, y = te.a.to_numpy(), te.spend.to_numpy()
@@ -114,4 +129,4 @@ def teste() -> None:
 
 
 if __name__ == "__main__":
-    {"desenvolvimento": desenvolvimento, "teste": teste}[sys.argv[1]]()
+    {"desenvolvimento": desenvolvimento, "teste": teste, "painel": painel}[sys.argv[1]]()
