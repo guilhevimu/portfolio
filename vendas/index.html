@@ -72,7 +72,7 @@ function pinta(){const c=$('gente'),w=c.clientWidth,cols=w<600?40:w<1000?50:72,p
  for(let pass=0;pass<2;pass++)for(let k=0;k<1000;k++){const i=pos[k],compra=i<N0||(com&&i<N1),extra=i>=N0&&i<N1&&com;if(!!compra!==!!pass)continue;const x=(k%cols+1+jt[k][0]*.35)*p,y=(Math.floor(k/cols)+1+jt[k][1]*.35)*p;const q=extra?Math.max(0,Math.min(1,prog*(N1-N0+2)-(i-N0))):1;
   g.beginPath();g.arc(x,y,p*.24*(compra?1+q*1.7:1),0,7);if(compra&&q>0){g.fillStyle=extra?'#fff':'#0c3b2e';g.fill();g.lineWidth=Math.max(2,p*.16);g.strokeStyle='#0c3b2e';g.stroke()}else{g.fillStyle='#0c3b2e40';g.fill()}}}
 function troca(v){com=v;$('b0').setAttribute('aria-pressed',!v);$('b1').setAttribute('aria-pressed',!!v);$('p1').textContent=n(v?N1:N0);$('p2').textContent='US$ '+n((v?D.gasto_com:D.gasto_sem)*1000);$('p3').textContent=v?'US$ '+n(E[0]*1000):n(D.gasto_sem/D.gasto_com*100)+'%';$('p3t').textContent=v?'vendidos por causa da campanha':'do que o grupo com e-mail gastou, sem receber nada';
- cancelAnimationFrame(raf);if(calmo||!v){prog=1;pinta();return}const t0=performance.now();const f=t=>{prog=Math.min(1,(t-t0)/1400);pinta();if(prog<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+ cancelAnimationFrame(raf);if(calmo||!v){prog=1;pinta();return}const t0=performance.now();const f=t=>{prog=Math.max(0,Math.min(1,(t-t0)/1400));pinta();if(prog<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 let mexeu=0;$('b0').onclick=()=>{mexeu=1;troca(0)};$('b1').onclick=()=>{mexeu=1;troca(1)};troca(0);setTimeout(()=>mexeu||troca(1),1600);
 /* calculadora */
 const base=v=>{const b=Math.pow(10,2+v/100*4);const m=Math.pow(10,Math.floor(Math.log10(b))-1);return Math.round(b/m)*m};

@@ -1,4 +1,4 @@
-"""Contagem de veículos em foto de drone. python contar.py detectar | escolha | teste | tempo | painel"""
+"""Contagem de veículos em foto de drone. python contar.py detectar | escolha | teste | posterior | tempo | painel"""
 import gzip, hashlib, json, sys, time, urllib.request, zipfile
 from pathlib import Path
 import cv2
@@ -179,8 +179,18 @@ def painel() -> None:
     for q in (0.1, 0.3, 0.5, 0.7, 0.9):
         n = O[int(q * (len(O) - 1))]; V, _, I = verdade(base / f"{n}.jpg"); V = V[~dentro(V, I)]; D = np.array(S[n]["d"]).reshape(-1, 5); D = D[D[:, 4] >= lim]; D = D[~dentro(D, I)]; a, b = casados(V, D)
         cenas.append(dict(decil=round(q * 10), foto=n, tam=S[n]["tam"], lado=MODOS[m], v=[[*map(int, x), int(k)] for x, k in zip(V, a)], d=[[*map(round, x[:4]), int(k)] for x, k in zip(D, b)]))
-    X = np.array([P[n][:2] for n in P]); r = dict(modos=J["modos"], escolhido=m, fotos=J["fotos"], locais=J["locais"], media=float(X[:, 0].mean()), pontos=X.tolist(), cenas=cenas, tempo=json.loads((DADOS / "tempo.json").read_text()))
+    X = np.array([P[n][:2] for n in P]); r = dict(modos=J["modos"], escolhido=m, fotos=J["fotos"], locais=J["locais"], media=float(X[:, 0].mean()), pontos=X.tolist(), cenas=cenas, tempo=json.loads((DADOS / "tempo.json").read_text()), posterior=json.loads((DADOS / "posterior.json").read_text()))
     p = AQUI / "index.html"; h = p.read_text(); i = h.index(MARCA) + len(MARCA); p.write_text(h[:i] + json.dumps(r, ensure_ascii=False, separators=(",", ":")) + h[h.index("</script>", i):]); print([(c["decil"], c["foto"], len(c["v"]), len(c["d"])) for c in cenas], round(r["media"], 1))
+
+
+def posterior() -> None:
+    """Fora do protocolo, decidido depois de ver o teste: fator de correção do total, calculado só nos locais de escolha, e diferença pareada entre os modos."""
+    E = json.loads((DADOS / "escolha.json").read_text()); m = E["escolhido"]; N = [f.stem for f in fotos()]; D = dividir(N); te = [n for n in N if D[local(n)]]; loc = np.array([local(n) for n in te]); U = np.unique(loc); rng = np.random.default_rng(SEMENTE)
+    k = 1 / (1 + E["candidatos"][m]["vies"]); A, B = (tabela(x, E["candidatos"][x]["limiar"], te) for x in (m, "inteira")); G = [np.where(loc == u)[0] for u in U]; b, d = [], []
+    for _ in range(2000):
+        i = np.concatenate([G[j] for j in rng.integers(0, len(G), len(G))]); b.append(A[i, 1].sum() * k / A[i, 0].sum() - 1); d.append(medidas(A[i])["erro"] / medidas(B[i])["erro"] - 1)
+    q = lambda v: np.quantile(v, [0.025, 0.975]).tolist(); r = dict(fator=k, vies_corrigido=[A[:, 1].sum() * k / A[:, 0].sum() - 1, *q(b)], erro_corrigido=float(np.abs(A[:, 1] * k - A[:, 0]).sum() / A[:, 0].sum()), reducao_do_erro=[medidas(A)["erro"] / medidas(B)["erro"] - 1, *q(d)])
+    (DADOS / "posterior.json").write_text(json.dumps(r, indent=1) + "\n"); print(r)
 
 
 def tempo() -> None:
@@ -194,4 +204,4 @@ def tempo() -> None:
 
 
 if __name__ == "__main__":
-    {"detectar": detectar, "escolha": escolha, "teste": teste, "tempo": tempo, "painel": painel}[sys.argv[1]]()
+    {"detectar": detectar, "escolha": escolha, "teste": teste, "posterior": posterior, "tempo": tempo, "painel": painel}[sys.argv[1]]()

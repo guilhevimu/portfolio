@@ -30,3 +30,11 @@ jobs:
               for x, y in zip(novo, velho): assert x == y if isinstance(x, str) else np.isclose(x, y, atol=1e-6), (a, x, y)
           print("igual ao gravado")
           P
+  drone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r drone/requirements.txt
+      - run: python -m pytest -q drone
