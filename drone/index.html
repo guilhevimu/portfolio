@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contagem aérea: veículos em foto de drone</title>
+<meta name="description" content="Contagem automática de veículos em fotos de drone, com o erro medido contra anotação humana e uma calculadora das horas poupadas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@400;600;800;900&display=swap">
+<style>
+:root{--a:#22282d;--l:#ff6a1a;--p:#f1f0ea;--s:#5b6268}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--p);color:var(--a);font:19px/1.5 "Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}h1,h2{font-weight:900;line-height:.94;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(46px,7.6vw,112px)}h2{font-size:clamp(38px,5vw,70px)}h3{font-size:23px;line-height:1.2}
+.b{padding:clamp(44px,6.5vw,96px) max(4vw,16px)}.in{max-width:1320px;margin:auto}.l{font-size:clamp(20px,1.8vw,24px);line-height:1.4;margin-top:14px;max-width:36em}.n{font-size:16px;line-height:1.45;color:var(--s);max-width:80ch;margin-top:16px}
+a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{font-weight:600;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bt{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--a);color:#fff;font-weight:600;text-decoration:none}.bt.o{background:none;color:inherit;border:2px solid currentColor}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-bottom:20px}nav a{min-height:44px;display:flex;align-items:center;font-weight:600}nav a:first-child{margin-right:auto}
+.h{background:var(--a);color:#fff;--s:#b9c0c5;padding-top:12px;padding-bottom:clamp(28px,4vw,56px)}.hg{display:grid;grid-template-columns:7fr 4fr;gap:20px 56px;align-items:end}
+.cena{position:relative;margin-top:26px;background:#2d353b}#ce{display:block;width:100%}
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:14px 36px;align-items:center;margin-top:16px}.pl .q{font-size:clamp(46px,7vw,96px);font-weight:900;line-height:.9;color:var(--l);min-width:2.2ch}.pl p{line-height:1.3}.ab{display:flex;gap:6px;flex-wrap:wrap}.ab button{min-height:46px;min-width:46px;border:2px solid #ffffff66;background:none;padding:0 14px}.ab [aria-pressed=true]{background:#fff;color:var(--a);border-color:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px;margin-top:14px;color:var(--s)}.lg span::before{content:"";display:inline-block;width:20px;height:13px;margin-right:8px;vertical-align:-1px;background:var(--c);border:2px solid var(--b)}
+#ganho{background:var(--l);--s:#3d2212}.dois{display:grid;grid-template-columns:5fr 7fr;gap:36px 72px;margin-top:32px;align-items:start}
+.cp{display:grid;gap:20px}.cp label{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;font-weight:600}.cp output{font-size:24px;font-weight:800}.cp input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--a)}
+.gn{font-size:clamp(60px,10vw,150px);font-weight:900;line-height:.86;letter-spacing:-.03em}.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;border-top:3px solid var(--a);padding-top:16px}.tr b{display:block;font-size:32px;line-height:1.05}.tr span{font-size:17px;line-height:1.3;display:block;margin-top:4px}
+.ab2{display:grid;gap:26px;margin-top:32px}.ab2>div{display:grid;grid-template-columns:15em 1fr;gap:6px 28px;align-items:center}.ab2 .br{position:relative;height:44px;background:#dcdad0}.ab2 .br i{position:absolute;inset:0 auto 0 0;background:var(--a)}.ab2 .br i.f{background:var(--l)}.ab2 .br b{position:absolute;right:12px;top:0;line-height:44px}.ab2 .br b.i{right:auto;left:12px;color:#fff}
+#pt{margin-top:26px}#pt svg{display:block;width:100%}#pt text{font:16px "Sofia Sans Condensed","Arial Narrow",sans-serif;fill:var(--s)}
+.ca{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:32px}.ca li{border-top:3px solid var(--a);padding-top:12px}.ca p{margin-top:4px;font-size:18px;line-height:1.4}
+@media(max-width:860px){.hg,.dois{grid-template-columns:1fr}.ca{grid-template-columns:1fr}.ab2>div{grid-template-columns:1fr}.pl{grid-template-columns:auto 1fr}.pl .ab{grid-column:1/-1}}
+@media(max-width:520px){.tr{grid-template-columns:1fr 1fr}nav{gap:0 18px}nav a:first-child{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="h b"><div class="in"><nav aria-label="Principal"><a href="../">Guilherme Vieira Muniz</a><a href="#ganho">Horas poupadas</a><a href="#erro">Onde erra</a><a href="#feito">Como foi feito</a></nav>
+<div class="hg"><h1 id="h1"></h1><p class="l" style="margin:0" id="sb"></p></div>
+<div class="cena"><canvas id="ce" role="img" aria-label="Cena vista de cima: cada retângulo é um veículo anotado por uma pessoa e a varredura mostra quais o programa encontrou"></canvas></div>
+<div class="pl"><div class="q" id="q">0</div><p id="qt"></p><div class="ab" id="ab" role="group" aria-label="Cena"></div></div>
+<div class="lg"><span style="--c:#ff6a1a;--b:#ff6a1a">Encontrado</span><span style="--c:transparent;--b:#fff">Perdido</span><span style="--c:transparent;--b:#ffd34d">Alarme falso</span></div>
+<p class="n">As cenas são desenhadas a partir das caixas, sem reproduzir as fotos. Foram sorteadas por regra: vão da mais fácil à mais difícil entre as fotos de teste com 30 ou mais veículos.</p></div></section>
+
+<section class="b" id="ganho"><div class="in"><h2>Quanto trabalho isso poupa</h2><p class="l">Ajuste para o seu volume. A conta já inclui a pessoa que confere parte das fotos.</p>
+<div class="dois"><div class="cp">
+<label for="i1">Fotos por mês <output id="o1"></output><input id="i1" type="range" min="0" max="100" value="50"></label>
+<label for="i2">Veículos por foto <output id="o2"></output><input id="i2" type="range" min="5" max="200" step="1"></label>
+<label for="i3">Tempo para contar um veículo à mão <output id="o3"></output><input id="i3" type="range" min="0.5" max="6" step="0.5" value="2"></label>
+<label for="i4">Custo da hora de trabalho <output id="o4"></output><input id="i4" type="range" min="10" max="150" step="5" value="30"></label>
+<label for="i5">Fotos conferidas por uma pessoa <output id="o5"></output><input id="i5" type="range" min="0" max="100" step="5" value="20"></label></div>
+<div aria-live="polite"><p>Poupado por mês</p><div class="gn" id="g"></div><div class="tr"><div><b id="t1"></b><span>por ano</span></div><div><b id="t2"></b><span>à mão, por mês</span></div><div><b id="t3"></b><span>de computador comum, por mês</span></div></div></div></div>
+<p class="n">Cenário, não resultado obtido. Só o tempo do computador e o total médio de veículos foram medidos; os outros valores são hipóteses suas. Não inclui o voo nem a montagem. Confira o erro abaixo antes de decidir quantas fotos deixar sem revisão.</p></div></section>
+
+<section class="b" id="erro"><div class="in"><h2>Onde acerta e onde erra</h2><p class="l" id="et"></p><div class="ab2" id="cm"></div><div id="pt"></div><p class="n" id="en"></p></div></section>
+
+<section class="b" id="feito" style="background:#fff"><div class="in"><h2>Como foi feito</h2><ol class="ca">
+<li><h3>Regra antes do resultado</h3><p>O <a href="https://github.com/guilhevimu/portfolio/blob/main/drone/PROTOCOLO.md">protocolo</a> foi gravado no histórico antes de rodar o programa em qualquer foto.</p></li>
+<li><h3>Lugares separados</h3><p id="f2"></p></li>
+<li><h3>Modelo pronto e aberto</h3><p>YOLOX-s, licença Apache 2.0, treinado em fotos comuns. Nenhum ajuste para drone e nenhuma placa de vídeo.</p></li>
+<li><h3>Recortes</h3><p id="f4"></p></li>
+<li><h3>Limites</h3><p>Fotos de cidades da China, paradas. Não mede fluxo, velocidade nem placa. Outra altura de voo ou outro clima pedem novo teste.</p></li>
+<li><h3>Fotos fora do repositório</h3><p>O VisDrone é da Universidade de Tianjin, com uso não comercial. O programa baixa e confere o arquivo; as fotos não são redistribuídas. Para uso comercial, teste com imagens próprias.</p></li></ol>
+<div class="bs"><a class="bt" href="https://github.com/guilhevimu/portfolio/tree/main/drone">Código e resultados</a><a class="bt o" href="../">Outros projetos</a></div></div></section>
+<script id="dados" type="application/json">{}</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('dados').textContent),n=(x,d=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=(x,d=0)=>n(x*100,d)+'%',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,M=D.modos[D.escolhido],I=D.modos.inteira,T=D.tempo[D.escolhido];
+const dif=M.vies[0],lado=D.escolhido.replace('recorte','');
+$('h1').textContent=`${n(M.veiculos)} veículos contados do alto, sem ninguém contar`;
+$('sb').textContent=`Um programa aberto varre a foto do drone e conta carro, van, caminhão e ônibus. No total, chegou a ${n(M.contados)}: ${pc(Math.abs(dif),1)} ${dif<0?'abaixo':'acima'} da contagem humana.`;
+/* cena */
+let k=0,raf=0,t0=0;const cv=$('ce'),DUR=5200;
+function corte(t,l){if(t<=l)return[0];const q=Math.ceil((t-l)/(l*.8))+1;return Array.from({length:q},(_,i)=>Math.round(i*(t-l)/(q-1)))}
+function pinta(p){const c=D.cenas[k],[W,H]=c.tam,w=cv.clientWidth,h=w*H/W,d=Math.min(devicePixelRatio||1,2),e=w/W;cv.style.height=h+'px';if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const R=[];for(const y of corte(H,c.lado||H))for(const x of corte(W,c.lado||W))R.push([x,y,Math.min(W,c.lado||W),Math.min(H,c.lado||H)]);const f=p*R.length,a=Math.min(R.length-1,Math.floor(f)),visto=(x,y)=>R.some((r,i)=>i<f-.4&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]);let q=0;const lw=Math.max(1.4,w/800);
+ c.v.forEach(([x,y,l,m,s])=>{const v=visto(x+l/2,y+m/2);g.lineWidth=lw;if(!v){g.fillStyle='#ffffff2b';g.fillRect(x*e,y*e,l*e,m*e)}else if(!s){g.strokeStyle='#fff';g.strokeRect(x*e,y*e,l*e,m*e)}});
+ c.d.forEach(([x,y,l,m,s])=>{if(!visto(Math.max(0,Math.min(W,x+l/2)),Math.max(0,Math.min(H,y+m/2))))return;q++;if(s){g.fillStyle='#ff6a1a';g.fillRect(x*e,y*e,l*e,m*e);g.strokeStyle='#22282d';g.lineWidth=1;g.strokeRect(x*e,y*e,l*e,m*e)}else{g.strokeStyle='#ffd34d';g.lineWidth=lw;g.strokeRect(x*e,y*e,l*e,m*e)}});
+ if(p<1){const r=R[a];g.fillStyle='#ffffff14';g.fillRect(r[0]*e,r[1]*e,r[2]*e,r[3]*e);g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(r[0]*e+1,r[1]*e+1,r[2]*e-2,r[3]*e-2)}
+ $('q').textContent=n(q);$('qt').innerHTML=p<1?`contados até aqui`:`contados. A pessoa contou <b>${n(c.v.length)}</b>.`}
+function roda(i){k=i;[...$('ab').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));cancelAnimationFrame(raf);if(calmo){pinta(1);return}t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/DUR);pinta(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+$('ab').innerHTML=D.cenas.map((c,i)=>`<button data-i="${i}">${['Fácil','2','Média','4','Difícil'][i]}</button>`).join('');$('ab').onclick=e=>{const i=e.target.dataset.i;if(i)roda(+i)};
+/* calculadora */
+const tp=s=>s<90?n(s)+' s':s<5400?n(s/60)+' min':n(s/3600)+' h';
+function conta(){const v=Math.pow(10,1+ +$('i1').value/100*4),m=10**(Math.floor(Math.log10(v))-1),F=Math.round(v/m)*m,N=+$('i2').value,s=+$('i3').value,c=+$('i4').value,r=+$('i5').value/100,mao=F*N*s/3600,g=mao*(1-r);
+ $('o1').textContent=n(F);$('o2').textContent=n(N);$('o3').textContent=n(s,1)+' s';$('o4').textContent='R$ '+n(c);$('o5').textContent=pc(r);$('g').textContent=n(g,g<10?1:0)+' h';$('t1').textContent='R$ '+n(g*c*12);$('t2').textContent=n(mao,mao<10?1:0)+' h';$('t3').textContent=tp(F*T)}
+$('i2').value=Math.round(D.media);['i1','i2','i3','i4','i5'].forEach(i=>$(i).oninput=conta);conta();
+/* erro */
+const maior=Math.max(M.erro[0],I.erro[0]);$('et').textContent=`Somando os erros de cada foto, a contagem se afasta ${pc(M.erro[0])} da humana. Em ${pc(M.ate10[0])} das fotos, o erro fica em até 10%.`;
+$('cm').innerHTML=(D.escolhido==='inteira'?[['Foto inteira',M,1]]:[[`Em recortes de ${lado} px`,M,1],['Foto inteira de uma vez',I,0]]).map(([t,o,f])=>`<div><div><h3>${t}</h3><span>${n(D.tempo[f?D.escolhido:'inteira'],1)} s por foto. Acha ${pc(o.revocacao[0])} dos veículos</span></div><div class="br"><i class="${f?'f':''}" style="width:${o.erro[0]/Math.max(maior,1)*100}%"></i><b class="${o.erro[0]/Math.max(maior,1)>.8?'':''}">erro de ${pc(o.erro[0])}</b></div></div>`).join('');
+function pontos(){const el=$('pt'),w=Math.max(290,el.clientWidth),h=w<600?340:440,mx=Math.max(...D.pontos.flat())*1.04,X=v=>46+Math.sqrt(v/mx)*(w-62),Y=v=>h-40-Math.sqrt(v/mx)*(h-56);let o='';[10,50,100,150,200].filter(v=>v<mx).forEach(v=>o+=`<line x1="46" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#22282d22"/><text x="38" y="${Y(v)+5}" text-anchor="end">${v}</text><text x="${X(v)}" y="${h-16}" text-anchor="middle">${v}</text>`);
+ o+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="#22282d" stroke-width="2"/>`+D.pontos.map(([a,b])=>`<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="5" fill="#ff6a1a" fill-opacity=".62" stroke="#22282d" stroke-width=".8"/>`).join('')+`<text x="50" y="18" style="font-weight:600;fill:#22282d">Contado pelo programa</text><text x="${w}" y="${h-1}" text-anchor="end" style="font-weight:600;fill:#22282d">Contado por uma pessoa</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Contagem do programa contra a humana em cada foto de teste">${o}</svg>`}
+$('en').textContent=`Cada ponto é uma foto de teste; sobre a linha, a contagem bate. Escala de raiz quadrada nos dois eixos. Intervalos de 95%, por local: erro de ${pc(M.erro[1])} a ${pc(M.erro[2])}; diferença no total de ${pc(M.vies[1])} a ${pc(M.vies[2])}. De cada 100 veículos marcados, ${n(M.precisao[0]*100)} estão no lugar certo. O DNIT pede erro abaixo de 5% em contagem automática de rodovia, que é outra tarefa, mas serve de régua: aqui a contagem por foto ainda não chega lá.`;
+$('f2').textContent=`${D.locais} locais de teste, com ${n(D.fotos)} fotos, nunca usados na escolha. Assim o programa não se beneficia de já ter visto a mesma rua.`;
+$('f4').textContent=D.escolhido==='inteira'?'Cortar a foto em pedaços foi testado e não reduziu o erro de contagem.':`Vista do alto, a maioria dos carros some quando a foto é reduzida. Varrer em pedaços de ${lado} px leva o achado de ${pc(I.revocacao[0])} para ${pc(M.revocacao[0])} dos veículos.`;
+const des=()=>{pontos();if(!raf||calmo)pinta(1)};pontos();roda(Math.min(2,D.cenas.length-1));let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;pontos();cancelAnimationFrame(raf);pinta(1)}});document.fonts?.ready.then(pontos);
+}
+</script>
+</body>
+</html>

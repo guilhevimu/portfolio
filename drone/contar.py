@@ -1,4 +1,4 @@
-"""Contagem de veículos em foto de drone. python contar.py detectar | escolha | teste"""
+"""Contagem de veículos em foto de drone. python contar.py detectar | escolha | teste | tempo | painel"""
 import gzip, hashlib, json, sys, time, urllib.request, zipfile
 from pathlib import Path
 import cv2
@@ -155,5 +155,43 @@ def teste() -> None:
     for k, v in J["modos"].items(): print(k, json.dumps({a: (b if not isinstance(b, list) else [round(x, 3) for x in b]) for a, b in v.items()}))
 
 
+MARCA = '<script id="dados" type="application/json">'
+
+
+def casados(V, D):
+    """Quais veículos e quais detecções formaram par."""
+    a, b = np.zeros(len(V), int), np.zeros(len(D), int)
+    for j in range(len(D)):
+        L = [k for k in range(len(V)) if not a[k] and casar(V[k : k + 1], D[j : j + 1])]
+        if L:
+            k = max(L, key=lambda k: _iou(V[k], D[j])); a[k] = b[j] = 1
+    return a, b
+
+
+def _iou(v, d) -> float:
+    i = max(0, min(v[0] + v[2], d[0] + d[2]) - max(v[0], d[0])) * max(0, min(v[1] + v[3], d[1] + d[3]) - max(v[1], d[1])); return i / (v[2] * v[3] + d[2] * d[3] - i)
+
+
+def painel() -> None:
+    """Dados da página. As cenas saem por regra, não por escolha: entre as fotos de teste com 30 ou mais veículos, as que ficam nos decis 1, 3, 5, 7 e 9 do erro relativo."""
+    J = json.loads((DADOS / "teste.json").read_text()); m = J["escolhido"]; P = J["por_foto"][m]; S = carregar(m); lim = J["modos"][m]["limiar"]; base = BRUTO / "VisDrone2019-DET-val" / "images"
+    O = sorted((n for n, p in P.items() if p[0] >= 30), key=lambda n: (abs(P[n][1] - P[n][0]) / P[n][0], n)); cenas = []
+    for q in (0.1, 0.3, 0.5, 0.7, 0.9):
+        n = O[int(q * (len(O) - 1))]; V, _, I = verdade(base / f"{n}.jpg"); V = V[~dentro(V, I)]; D = np.array(S[n]["d"]).reshape(-1, 5); D = D[D[:, 4] >= lim]; D = D[~dentro(D, I)]; a, b = casados(V, D)
+        cenas.append(dict(decil=round(q * 10), foto=n, tam=S[n]["tam"], lado=MODOS[m], v=[[*map(int, x), int(k)] for x, k in zip(V, a)], d=[[*map(round, x[:4]), int(k)] for x, k in zip(D, b)]))
+    X = np.array([P[n][:2] for n in P]); r = dict(modos=J["modos"], escolhido=m, fotos=J["fotos"], locais=J["locais"], media=float(X[:, 0].mean()), pontos=X.tolist(), cenas=cenas, tempo=json.loads((DADOS / "tempo.json").read_text()))
+    p = AQUI / "index.html"; h = p.read_text(); i = h.index(MARCA) + len(MARCA); p.write_text(h[:i] + json.dumps(r, ensure_ascii=False, separators=(",", ":")) + h[h.index("</script>", i):]); print([(c["decil"], c["foto"], len(c["v"]), len(c["d"])) for c in cenas], round(r["media"], 1))
+
+
+def tempo() -> None:
+    """Segundos por foto, em 30 fotos, com a máquina sem outra tarefa."""
+    baixar(); det = Detector(); F = fotos()[::18][:30]; I = [cv2.imread(str(f)) for f in F]; import os; r = {}
+    for modo in MODOS:
+        t = []
+        for i in I: a = time.perf_counter(); analisar(det, i, modo); t.append(time.perf_counter() - a)
+        r[modo] = float(np.median(t))
+    r["nucleos"] = os.cpu_count(); (DADOS / "tempo.json").write_text(json.dumps(r) + "\n"); print(r)
+
+
 if __name__ == "__main__":
-    {"detectar": detectar, "escolha": escolha, "teste": teste}[sys.argv[1]]()
+    {"detectar": detectar, "escolha": escolha, "teste": teste, "tempo": tempo, "painel": painel}[sys.argv[1]]()
