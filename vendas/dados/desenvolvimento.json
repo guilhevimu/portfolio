@@ -1,0 +1,15 @@
+{
+ "clientes": 32001,
+ "nota": {
+  "linear": 0.01176027964393382,
+  "logistica": 0.008379287291646,
+  "arvores": 0.007067520743156727,
+  "tabela": 0.09128375421458876
+ },
+ "referencia_oferta_unica": 0.163875184522966,
+ "referencia_regra": -0.0161087383825919,
+ "efeito_masculino": 0.6878664800151391,
+ "efeito_feminino": 0.46858318695838386,
+ "oferta_unica": "Mens E-Mail",
+ "escolhido": "tabela"
+}
