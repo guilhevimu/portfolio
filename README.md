@@ -12,6 +12,8 @@ Projetos de dados que dizem o que se ganha, e com que certeza.
 | Psoríase no celular, mestrado na UFPB | Sem custo de servidor e sem enviar a foto; 7 erros em 122 imagens | Teste interno, sem validação externa. Não faz diagnóstico | [sistema-suporte-psoriase](https://github.com/guilhevimu/sistema-suporte-psoriase) |
 | OPTCG Connections | Seis semanas de torneios resumidas em uma página | 1.500 inscrições em 18 copas | [optcg-connections](https://github.com/guilhevimu/optcg-connections) |
 
+**Laboratório:** [lorcana/](lorcana) mostra os decks e as cartas fortes de Lorcana, com listas prontas e um simulador do campo.
+
 ## O padrão de cada case
 
 1. Protocolo gravado no histórico antes de abrir o teste.
