@@ -1,26 +1,43 @@
-# Portfólio de Guilherme Vieira Muniz
+<img src="capas/capa.svg" width="100%" alt="Guilherme Vieira Muniz. Uso dados para decidir melhor: a quem vender, quando agir, o que contar. Mapa animado com os casos reais de dengue em 155 cidades do Brasil.">
 
-Projetos de dados que dizem o que se ganha, e com que certeza.
+Sou estatístico, cientista de dados e faço mestrado em Modelos de Decisão e Saúde na UFPB, em João Pessoa. Cada projeto abaixo diz o que se ganha, como foi medido e onde falha.
 
-**Endereço:** https://guilhevimu.github.io/portfolio/
+<a href="vendas"><img src="capas/vendas.svg" width="100%" alt="Vendas: mais 852 dólares a cada 1.000 clientes contatados, medidos por sorteio."></a>
 
-| Projeto | O que se ganha | Como foi medido | Onde está |
-|---|---|---|---|
-| Vendas: retorno de campanha | US$ 852 em vendas a mais a cada 1.000 clientes contatados [458; 1.279] | Experimento com sorteio, 31.999 clientes no teste | [vendas/](vendas) |
-| Radar Dengue Brasil | 6 em cada 10 alertas certos, contra 2,5 repetindo a última semana | Teste de 2022 a 2024, por estado | [radar-dengue-brasil](https://github.com/guilhevimu/radar-dengue-brasil) |
-| Drone: contagem de veículos | Mil fotos em 38 minutos, para estimar volume; 12% abaixo da contagem humana no total | 278 fotos de 38 locais separados | [drone/](drone) |
-| Psoríase no celular, mestrado na UFPB | Sem custo de servidor e sem enviar a foto; 7 erros em 122 imagens | Teste interno, sem validação externa. Não faz diagnóstico | [sistema-suporte-psoriase](https://github.com/guilhevimu/sistema-suporte-psoriase) |
-| OPTCG Connections | Seis semanas de torneios resumidas em uma página | 1.500 inscrições em 18 copas | [optcg-connections](https://github.com/guilhevimu/optcg-connections) |
+**Quanto a campanha vendeu de verdade.** Experimento com sorteio: o ganho fica entre US$ 458 e US$ 1.279 a cada 1.000 clientes. Inclui calculadora de retorno. [Ver projeto](vendas)
 
-**Laboratório:** [lorcana/](lorcana) mostra os decks e as cartas fortes de Lorcana, com listas prontas e um simulador do campo.
+<a href="https://github.com/guilhevimu/radar-dengue-brasil"><img src="capas/dengue.svg" width="100%" alt="Radar Dengue Brasil: 6 em cada 10 alertas certos, contra 2,5 repetindo a última semana."></a>
 
-## O padrão de cada case
+**Agir antes do surto, sem desperdiçar equipe.** Coleta sozinho duas vezes por semana, prevê quatro semanas e registra a previsão antes de o dado sair. [Ver projeto](https://github.com/guilhevimu/radar-dengue-brasil)
 
-1. Protocolo gravado no histórico antes de abrir o teste.
-2. Dado público baixado e conferido por hash.
-3. Comparação com a regra mais simples que resolveria o problema.
-4. Ganho em dinheiro, horas ou ação evitada, com intervalo. O que é hipótese aparece como cenário e pode ser ajustado.
-5. Limites publicados ao lado do resultado.
-6. Testes automáticos a cada mudança.
+<a href="drone"><img src="capas/drone.svg" width="100%" alt="Contagem aérea: mil fotos de drone contadas em 38 minutos."></a>
 
-`index.html` é a página inicial; `vendas/`, `drone/` e `psoriase/` têm página própria. Desenvolvido com apoio do Claude, da Anthropic.
+**Volume de veículos sem montar equipe de contagem.** Fica 12% abaixo da contagem humana no total e erra 24% foto a foto. [Ver projeto](drone)
+
+<a href="https://github.com/guilhevimu/sistema-suporte-psoriase"><img src="capas/psoriase.svg" width="100%" alt="Psoríase no celular: a rede roda no aparelho, sem servidor. Protótipo de pesquisa, não faz diagnóstico."></a>
+
+**Seis redes neurais, uma escolhida para caber no celular.** Pesquisa de mestrado: 7 erros em 122 imagens de teste, sem validação externa. [Ver projeto](https://github.com/guilhevimu/sistema-suporte-psoriase)
+
+<a href="https://guilhevimu.github.io/optcg-connections/lorcana/"><img src="capas/cartas.svg" width="100%" alt="Newsletters de One Piece e Lorcana: o deck campeão dobrou em uma semana, de 6,2% para 12,2%."></a>
+
+**Duas newsletters no ar.** [Lorcana Connections](https://guilhevimu.github.io/optcg-connections/lorcana/), com [laboratório de decks](https://guilhevimu.github.io/optcg-connections/lorcana/laboratorio/), e [OPTCG Connections](https://guilhevimu.github.io/optcg-connections/), com [o mar do meta](https://guilhevimu.github.io/optcg-connections/mar/).
+
+## Como eu trabalho
+
+1. **Regra antes do resultado.** O protocolo entra no histórico antes de abrir o teste.
+2. **Contra o mais simples.** Um modelo só fica se vencer a regra de uma linha. Em vendas, a tabela ganhou, e ficou a tabela.
+3. **Ganho em dinheiro, horas ou ação evitada.** Com faixa de incerteza e hipóteses à vista.
+4. **O erro aparece ao lado do acerto.**
+5. **Tudo se refaz.** Dado público conferido por hash e testes automáticos a cada mudança.
+
+## O que há aqui
+
+| Pasta | Conteúdo |
+|---|---|
+| [`vendas/`](vendas) | Experimento de campanha, página com calculadora, protocolo e testes |
+| [`drone/`](drone) | Contagem de veículos, página com varredura, protocolo e testes |
+| [`lorcana/`](lorcana) | Cálculo do laboratório de decks |
+| [`psoriase/`](psoriase) | Página da corrida das redes |
+| `index.html` | Página inicial do portfólio |
+
+Desenvolvido com apoio do Claude, da Anthropic.

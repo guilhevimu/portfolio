@@ -1,3 +1,5 @@
+<img src="../capas/vendas.svg" width="100%" alt="Vendas: mais 852 dólares a cada 1.000 clientes contatados, medidos por sorteio.">
+
 # Venda a mais: quanto uma campanha rendeu de verdade
 
 **A cada 1.000 clientes contatados, a loja vendeu US$ 852 a mais em duas semanas** (intervalo de 95%: US$ 458 a US$ 1.279). Sem o e-mail, esses clientes teriam gasto US$ 625; com ele, gastaram US$ 1.477. Quem olha só o total credita à campanha 42% de vendas que aconteceriam de qualquer jeito.

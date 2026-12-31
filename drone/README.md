@@ -1,3 +1,5 @@
+<img src="../capas/drone.svg" width="100%" alt="Contagem aérea: mil fotos de drone contadas em 38 minutos.">
+
 # Contagem aérea: veículos em foto de drone
 
 **Mil fotos contadas em 38 minutos, em computador comum.** À mão, a 2 segundos por veículo, seriam 18 horas. No teste, o programa contou 8.070 veículos onde pessoas contaram 9.217, 12% abaixo. Serve para estimar volume; contagem exata por foto ainda pede conferência.
