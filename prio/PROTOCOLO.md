@@ -48,3 +48,13 @@ Medidas: ganho do genético sobre a planilha, em % (média e intervalo de 95% po
 ## Nuvem
 
 A ponte entre AWS e OCI usa a interface compatível com S3 que as duas oferecem. O teste roda contra dois emuladores locais, um para cada lado. Nada foi implantado em conta real, e a página diz isso.
+
+## Registro de mudanças
+
+30/12/2026, antes de abrir as carteiras de teste, depois do ajuste nas sementes 1 a 5:
+
+- O cruzamento por sorteio ficava a 3,3% do teto, e a 2,2% com a partida relaxada. Foi trocado pelo **cruzamento exato**: onde os dois pais concordam, o filho mantém; onde discordam, uma programação inteira pequena (30 obras soltas, até 1 segundo) acha a melhor combinação. Ficou a 0,57% em 60 segundos. A programação inteira sozinha, com os mesmos 60 segundos, ficou a 0,68%.
+- Os dois métodos têm o mesmo limite no teste: 60 segundos por carteira, na mesma máquina, com o mesmo número de processos ao mesmo tempo.
+- Como o limite é de tempo, a repetição em outra máquina pode dar planos um pouco diferentes.
+- O gerador foi corrigido para nunca criar carteira em que os prazos legais não cabem nem em teoria.
+- Comparação acrescentada: diferença entre o genético e a programação inteira, carteira por carteira, com intervalo de 95%. Se o intervalo incluir zero, o texto diz empate.

@@ -58,6 +58,7 @@ def resumo(R):
     return dict(carteiras=len(R), ganho_sobre_planilha=ic(g("genetico") / g("planilha") - 1), ganho_sobre_pontuacao=ic(g("genetico") / g("pontuacao") - 1),
                 distancia_genetico=ic(1 - g("genetico") / teto), distancia_planilha=ic(1 - g("planilha") / teto),
                 distancia_exato=ic([1 - r["exato"] / r["teto"] for r in R if r["exato"]]) if any(r["exato"] for r in R) else None,
+                genetico_menos_exato=ic([(r["genetico"] - r["exato"]) / r["teto"] for r in R if r["exato"]]) if any(r["exato"] for r in R) else None,
                 exato_sem_plano=sum(r["exato"] is None for r in R), exato_provado=sum(r["provado"] for r in R),
                 exato_melhor=sum(r["exato"] is not None and r["exato"] > r["genetico"] + 1e-6 for r in R),
                 segundos_genetico=float(np.median(g("genetico_s"))), segundos_exato=float(np.median(g("exato_s"))),

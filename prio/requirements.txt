@@ -1,0 +1,6 @@
+numpy
+scipy>=1.13
+numba
+fastapi
+uvicorn
+boto3

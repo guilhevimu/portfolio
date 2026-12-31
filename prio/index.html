@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRIO: a ordem certa das obras</title>
+<meta name="description" content="Algoritmo genético que ordena obras de rede elétrica com regras de negócio, compara com a planilha e mostra quanto falta para o melhor plano possível.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--p:#15171a;--p2:#23272c;--l:#e6e9ec;--b:#fff;--o:#ff5a1f;--t:#15171a;--s:#525a63;--e:#ff5a1f;--r:#37b6c9;--m:#f2c230}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--b);color:var(--t);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}h1,h2{font:700 clamp(40px,6.6vw,92px)/.94 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.012em;text-wrap:balance}h2{font-size:clamp(36px,4.8vw,66px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.f{padding:clamp(48px,7vw,104px) max(4vw,16px)}.i{max-width:1320px;margin:auto}.l{font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin-top:16px;max-width:36em}.n{font-size:14.5px;line-height:1.5;color:var(--s);max-width:74ch;margin-top:16px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--o);color:#15171a;border:0;font-weight:700;text-decoration:none}.bt.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:26px}nav a{min-height:44px;display:flex;align-items:center;font-weight:600}nav a:first-child{margin-right:auto}
+.h{background:var(--p);color:#fff;--s:#aab3bd;padding-top:12px}
+.g{display:grid;grid-template-columns:7fr 5fr;gap:20px 64px;align-items:end}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px 40px;margin-top:40px;align-items:start}
+.pl{position:relative}#gt{display:block;width:100%;touch-action:manipulation}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14.5px;color:var(--s);margin-bottom:10px}.leg i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.vz b{display:block;font:700 clamp(54px,6vw,84px)/.9 "Barlow Condensed",sans-serif;color:var(--o)}.vz span{display:block;margin-top:6px;line-height:1.35}
+.cs{display:grid;gap:14px;margin-top:22px}.cs label{display:grid;grid-template-columns:1fr auto;font-weight:600;gap:0 10px}.cs input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--o)}
+#cv{display:block;width:100%;height:92px;margin-top:18px}
+#ob{margin-top:20px;border-top:1px solid #ffffff30;padding-top:16px;min-height:132px}#ob b{font-size:19px}#ob p{margin-top:4px;color:var(--s)}
+.ga{background:var(--o);--s:#3a1406}.ga .g{align-items:start}.ns{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px;margin-top:40px}.ns b{display:block;font:700 clamp(50px,6.6vw,100px)/.9 "Barlow Condensed",sans-serif}.ns span{display:block;margin-top:10px;line-height:1.35;max-width:19em}
+.ca{background:var(--p);color:#fff;--s:#aab3bd;padding:clamp(20px,3vw,36px)}.ca .cs input{accent-color:var(--o)}.ca output,.cs output{font-weight:700}.ca>b{display:block;font:700 clamp(44px,5.6vw,80px)/1 "Barlow Condensed",sans-serif;color:var(--o);margin-top:18px}
+#pt svg,#esc svg{display:block;width:100%;height:auto;margin-top:26px}#pt text,#nv text{font-family:Barlow,sans-serif}
+.re{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;margin-top:32px;list-style:none}.re li{border-top:3px solid var(--t);padding:14px 0 26px;line-height:1.4}.re b{display:block;font-size:19px;margin-bottom:4px}
+.nu{background:var(--l)}#nv{display:block;width:100%;height:auto;margin-top:34px}.cod{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:34px}pre{margin:0;background:var(--p);color:#e9edf1;padding:20px;overflow:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}pre i{color:var(--m);font-style:normal}
+table{border-collapse:collapse;width:100%;margin-top:24px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #c9cfd6;line-height:1.3}th{font-size:14.5px;color:var(--s);font-weight:600}td.d,th.d{text-align:right}.tw{overflow-x:auto}
+.lm{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;margin-top:28px}.lm li{margin:0 0 12px 20px}
+footer{background:var(--p);color:#fff}
+@media(max-width:1000px){.g,.pn,.cod,.lm{grid-template-columns:minmax(0,1fr)}.re{grid-template-columns:1fr 1fr}.pn{margin-top:28px}}
+@media(max-width:620px){.ns{grid-template-columns:1fr}.re{grid-template-columns:1fr}.bt{width:100%}nav a:first-child{width:100%}#nv .m{display:none}td,th{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="f h"><div class="i">
+<nav aria-label="Principal"><a href="../index.html">Guilherme Vieira Muniz</a><a href="#ganho">Ganho</a><a href="#prova">Prova</a><a href="#nuvem">AWS e OCI</a><a href="https://github.com/guilhevimu/portfolio/tree/main/prio">Código</a></nav>
+<div class="g"><h1>Mesmo dinheiro, mesma equipe, mais prejuízo evitado</h1><p class="l" style="margin:0">O PRIO decide a ordem das obras de uma rede elétrica. Um algoritmo genético cruza planos, respeita oito regras de negócio e mostra quanto falta para o melhor plano possível.</p></div>
+<div class="pn">
+<div class="pl"><div class="leg" id="leg"></div><canvas id="gt" role="img" aria-label="Cronograma das obras por regional e mês. Toque numa obra para ver o motivo da posição."></canvas><p class="n" id="gn"></p></div>
+<div><div class="vz" aria-live="polite"><b id="vv"></b><span id="vt"></span></div>
+<svg id="cv" preserveAspectRatio="none" viewBox="0 0 330 92" role="img" aria-label="Prejuízo evitado a cada geração"></svg>
+<div class="cs"><label for="or">Orçamento <output id="oo"></output><input id="or" type="range" min="70" max="150" step="5" value="100"></label><label for="eq">Equipes <output id="oe"></output><input id="eq" type="range" min="70" max="150" step="5" value="100"></label></div>
+<div class="bs" style="margin-top:16px"><button class="bt" id="ev" style="flex:1">Evoluir de novo</button></div>
+<div id="ob" aria-live="polite"></div></div>
+</div></div></header>
+
+<section class="f ga" id="ganho"><div class="i"><h2>O que muda em relação à planilha</h2>
+<div class="ns" id="ns"></div>
+<div class="g" style="margin-top:56px"><div><h3>E numa carteira do seu tamanho?</h3><p class="l">Diga quanto a carteira de hoje evita de prejuízo por ano: interrupção, multa, conserto de emergência. O cálculo aplica só o ganho medido no teste, com a faixa.</p><p class="n">Cenário, não resultado obtido. O ganho veio de carteiras simuladas. Antes de usar o número em reais, rode o PRIO com a sua carteira.</p></div>
+<div class="ca"><div class="cs" style="margin:0"><label for="ev1">Prejuízo que o plano atual evita por ano <output id="o1"></output><input id="ev1" type="range" min="1" max="100" value="20"></label></div><b id="r1"></b><p id="r2"></p></div></div>
+</div></section>
+
+<section class="f" id="prova"><div class="i"><h2>Trinta carteiras que o algoritmo nunca tinha visto</h2><p class="l">Cada linha é uma carteira de 120 obras. O fim da escala é o teto matemático: nenhum plano passa dali.</p><div id="pt"></div><p class="n" id="pn"></p>
+<h3 style="margin-top:56px">Quando a carteira cresce</h3><div class="tw" id="tb"></div><p class="n" id="tn"></p></div></section>
+
+<section class="f nu"><div class="i"><h2>Oito regras que nenhum plano quebra</h2><p class="l">Um conferidor separado, que não divide código com o algoritmo, checa todas em cada plano. Se uma falhar, a API recusa o plano.</p>
+<ul class="re"><li><b>Orçamento do mês</b>O custo é dividido pelos meses da obra e precisa caber em cada um.</li><li><b>Equipes da regional</b>Ninguém trabalha em duas obras ao mesmo tempo.</li><li><b>Prazo legal</b>Obra de segurança ou do regulador termina até a data.</li><li><b>Dependência</b>A obra só começa depois que a anterior termina.</li><li><b>Alternativas</b>Duas soluções para o mesmo problema não entram juntas.</li><li><b>Desligamento</b>Uma obra com desligamento por vez em cada subestação.</li><li><b>Chuva</b>Obra exposta não roda nos meses de chuva da regional.</li><li><b>Em andamento</b>O que já começou não muda de lugar.</li></ul></div></section>
+
+<section class="f" id="nuvem"><div class="i"><h2>Dados na OCI, cálculo na AWS, plano de volta</h2><p class="l">As duas nuvens falam a mesma interface de armazenamento. Um cliente só lê a carteira de um lado, confere o conteúdo e devolve o plano do outro.</p>
+<svg id="nv" viewBox="0 0 1200 330" role="img" aria-label="A carteira sai do Object Storage da OCI, passa pela API do PRIO na AWS e o plano volta para a OCI">
+<g fill="none" stroke="#15171a" stroke-width="3"><rect x="4" y="30" width="330" height="270"/><rect x="560" y="30" width="636" height="270"/></g>
+<g font-size="24" font-weight="700" fill="#15171a"><text x="28" y="72">OCI</text><text x="584" y="72">AWS</text></g>
+<g font-size="21" fill="#15171a"><g><rect x="28" y="100" width="282" height="76" fill="#37b6c9"/><text x="46" y="132" font-weight="700">Object Storage</text><text x="46" y="160" font-size="18">carteira.json</text></g><g><rect x="28" y="200" width="282" height="76" fill="#37b6c9"/><text x="46" y="232" font-weight="700">Object Storage</text><text x="46" y="260" font-size="18">plano.json, para o sistema de obras</text></g>
+<g><rect x="584" y="100" width="190" height="176" fill="#f2c230"/><text x="602" y="132" font-weight="700">API</text><text x="602" y="162" font-size="18">valida</text><text x="602" y="186" font-size="18">põe na fila</text><text x="602" y="210" font-size="18">não repete pedido</text></g><g><rect x="822" y="100" width="352" height="76" fill="#ff5a1f"/><text x="840" y="132" font-weight="700">Algoritmo genético</text><text x="840" y="160" font-size="18">cruza planos e calcula o teto</text></g><g><rect x="822" y="200" width="352" height="76" fill="#ff5a1f"/><text x="840" y="232" font-weight="700">Conferidor</text><text x="840" y="260" font-size="18">oito regras, sem exceção</text></g></g>
+<g fill="none" stroke="#15171a" stroke-width="3"><path id="c1" d="M310 138H584"/><path id="c2" d="M774 138H822"/><path id="c3" d="M998 176V200"/><path id="c4" d="M822 238H774"/><path id="c5" d="M584 238H310"/></g>
+<g font-size="18" fill="#15171a" text-anchor="middle"><text x="447" y="122">lê e confere o hash</text><text x="447" y="264">grava com o hash</text></g>
+<g class="m"><circle r="9" fill="#15171a"><animateMotion dur="7s" repeatCount="indefinite" path="M310 138H998V238H310" keyPoints="0;1" keyTimes="0;1"/></circle></g></svg>
+<div class="cod"><pre><i># manda rodar</i>
+curl -X POST $PRIO/rodadas \
+  -H "X-Chave: $CHAVE" \
+  -H "Idempotency-Key: plano-2027" \
+  -H "Content-Type: application/json" \
+  -d '{"origem":  "oci://obras/carteira.json",
+       "destino": "oci://obras/plano.json"}'</pre><pre><i># busca a ordem pronta para a planilha</i>
+curl -H "X-Chave: $CHAVE" \
+  $PRIO/rodadas/$ID/ordem.csv
+
+posicao,id,nome,regional,mes_inicio,mes_fim
+<span id="csv"></span></pre></div>
+<p class="n">Testado de ponta a ponta com dois emuladores separados, um para cada nuvem. Não está implantado em conta real. Falta criar os baldes e as chaves, com o passo a passo no README.</p></div></section>
+
+<section class="f nu"><div class="i"><h2>Onde ele para</h2><div class="lm"><ul id="l1"></ul><ul><li>As carteiras são simuladas. Nenhum dado, regra ou número veio de empresa.</li><li>O valor de cada obra entra pronto. Se a estimativa de prejuízo evitado estiver errada, a ordem também fica.</li><li>O custo entra por igual em cada mês. Contrato com medição irregular pede ajuste na regra.</li><li>A versão desta página é leve, para rodar no celular. Os números do teste são da versão completa.</li></ul></div>
+<div class="bs"><a class="bt" href="https://github.com/guilhevimu/portfolio/tree/main/prio">Abrir o código</a><a class="bt o" href="https://github.com/guilhevimu/portfolio/blob/main/prio/PROTOCOLO.md">Ler o protocolo</a></div></div></section>
+<footer class="f"><div class="i"><h2>Veja também o SisDrones</h2><p class="l">Do defeito na foto do drone à obra na fila certa.</p><div class="bs"><a class="bt" href="../sisdrones/index.html">Abrir o SisDrones</a><a class="bt o" href="../index.html">Voltar ao portfólio</a></div></div></footer>
+<script>/*MOTOR*/</script>
+<script id="dados" type="application/json">{}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('dados').textContent),$=i=>document.getElementById(i),nf=(x,c=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}),pc=(x,c=1)=>nf(x*100,c)+'%';
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],COR={'expansão':'#ff5a1f','renovação':'#37b6c9','melhoria':'#f2c230'},calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mi=v=>v>=1000?'R$ '+nf(v/1000,1)+' mi':'R$ '+nf(v)+' mil';
+$('leg').innerHTML=Object.entries(COR).map(([k,c])=>`<span><i style="background:${c}"></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join('')+'<span><i style="box-shadow:inset 0 0 0 2px #fff"></i>Prazo legal</span>';
+
+/* cronograma */
+const cv=$('gt'),g=cv.getContext('2d'),C0=D.carteira,OB=C0.obras,N=OB.length,H=C0.meses,REG=Object.keys(C0.equipes);
+let c=C0,d,ini,W=0,A=0,dpr=1,alvo=[],pos=[],sel=-1,rod=null,curva=[],base=0,faixas=[];
+function carteira(){const o=+$('or').value/100,e=+$('eq').value/100;return{...C0,orcamento:C0.orcamento.map(x=>Math.round(x*o)),equipes:Object.fromEntries(REG.map(r=>[r,C0.equipes[r].map(x=>Math.max(1,Math.round(x*e)))]))}}
+function arruma(){ // cada regional tem sua faixa; dentro dela a obra pega a primeira linha livre
+ const L=W<560?0:74,mw=(W-L)/H,h=W<560?13:15,y0=26;let y=y0;faixas=[];alvo=Array(N);
+ for(const r of REG){const lin=[];const os=OB.map((o,i)=>i).filter(i=>OB[i].regional===r&&ini[i]>=0).sort((a,b)=>ini[a]-ini[b]||OB[b].duracao-OB[a].duracao);
+  const topo=y+(W<560?18:0);for(const i of os){let k=lin.findIndex(f=>f<=ini[i]);if(k<0){k=lin.length;lin.push(0)}lin[k]=ini[i]+OB[i].duracao;alvo[i]=[L+ini[i]*mw+1,topo+k*h,OB[i].duracao*mw-2,h-2,1]}
+  const n=Math.max(lin.length,4);faixas.push([r,y,topo+n*h]);y=topo+n*h+12}
+ const fora=OB.map((o,i)=>i).filter(i=>ini[i]<0),lado=W<560?12:14,por=Math.floor((W-L)/(lado+3));fora.forEach((i,k)=>alvo[i]=[L+(k%por)*(lado+3),y+24+Math.floor(k/por)*(lado+3),lado,lado,.38]);
+ faixas.fora=[y,fora.length];const novo=Math.ceil(y+24+Math.ceil(Math.max(fora.length,1)/por)*(lado+3)+6);if(Math.abs(novo-A)>40||novo>A){A=Math.max(novo,A);cv.style.height=A+'px';cv.height=A*dpr}
+ if(!pos.length||calmo)pos=alvo.map(a=>a.slice())}
+function pinta(){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,A);const L=W<560?0:74,mw=(W-L)/H;g.textBaseline='middle';g.font='600 14px Barlow,sans-serif';
+ for(let t=0;t<H;t++){g.fillStyle='#aab3bd';g.textAlign='center';if(W>620||t%2===0)g.fillText(MES[t],L+(t+.5)*mw,10);}
+ for(const[r,a,b]of faixas){g.fillStyle='#1d2125';g.fillRect(L,a,W-L,b-a);const ch=c.chuva[r]||[];g.fillStyle='#2b3238';ch.forEach(t=>g.fillRect(L+t*mw,a,mw,b-a));g.fillStyle='#fff';g.textAlign='left';if(W<560)g.fillText(r,6,a+9);else g.fillText(r,0,a+(b-a)/2)}
+ g.fillStyle='#aab3bd';g.textAlign='left';g.fillText(`Ficam para depois: ${faixas.fora[1]} obras`,L,faixas.fora[0]+10);
+ for(let i=0;i<N;i++){const[x,y,w,h,a]=pos[i];g.globalAlpha=a;g.fillStyle=COR[OB[i].familia];g.fillRect(x,y,w,h);if(OB[i].prazo!=null){g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(x+1,y+1,w-2,h-2)}}
+ g.globalAlpha=1;if(sel>=0){const[x,y,w,h]=pos[sel];g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(x-3,y-3,w+6,h+6)}}
+let vivo=false;function anima(){let mexe=false;for(let i=0;i<N;i++)for(let k=0;k<5;k++){const f=alvo[i][k]-pos[i][k];if(Math.abs(f)>.3||(k>3&&Math.abs(f)>.01)){pos[i][k]+=f*.16;mexe=true}else pos[i][k]=alvo[i][k]}pinta();if(mexe)requestAnimationFrame(anima);else vivo=false}
+const move=()=>{arruma();if(!vivo){vivo=true;requestAnimationFrame(anima)}};
+function mede(){W=cv.parentNode.clientWidth;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;A=0;pos=[];arruma();pinta()}
+
+/* motivo de cada obra */
+const NOME={'orçamento':'falta orçamento','equipe':'falta equipe na regional','desligamento':'a subestação já tem obra com desligamento','chuva':'a obra é exposta e cai em mês de chuva','prazo':'não termina no prazo','dependência':'depende de uma obra que não entrou a tempo'};
+function motivo(i){const o=OB[i];if(o.alternativa&&OB.some((x,j)=>j!==i&&x.alternativa===o.alternativa&&ini[j]>=0))return'A outra solução para o mesmo problema entrou no plano.';
+ let m=null;const v0=PRIO.violacoes(c,ini).length;for(let s=0;s<=H-o.duracao;s++){const z=ini.slice();z[i]=s;const v=PRIO.violacoes(c,z).slice(0),t=[...new Set(v.map(x=>x[0]))];if(!m||t.length<m.t.length||(t.length===m.t.length&&v.length<m.v))m={t,v:v.length,s}}
+ if(!m)return'Dura mais que o ano.';return m.t.length?`Mesmo em ${MES[m.s]}, o mês menos apertado, ${m.t.map(x=>NOME[x]||x).join(' e ')}.`:`Caberia em ${MES[m.s]}. O algoritmo ainda não encontrou o encaixe.`}
+function ficha(){if(sel<0){$('ob').innerHTML='<b>Toque numa obra</b><p>Aparecem a posição na fila, o custo e o motivo.</p>';return}
+ const o=OB[sel],s=ini[sel];let t=`<b>${o.nome}, ${o.id}</b><p>${o.regional}. Custa ${mi(o.custo)} e evita ${mi(o.valor_mes)} por mês depois de pronta.</p>`;
+ if(s>=0){const ord=OB.map((_,i)=>i).filter(i=>ini[i]>=0).sort((a,b)=>ini[a]-ini[b]||OB[b].valor_mes/OB[b].custo-OB[a].valor_mes/OB[a].custo);t+=`<p style="color:#fff">${ord.indexOf(sel)+1}ª da fila, de ${MES[s]} a ${MES[s+o.duracao-1]}.${o.prazo!=null?` Prazo por ${o.motivo_prazo}: fim de ${MES[o.prazo-1]}.`:''}${o.depende_de?` Espera ${o.depende_de}.`:''}</p>`}else t+=`<p style="color:#fff">Fica para depois. ${motivo(sel)}</p>`;$('ob').innerHTML=t}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let m=-1,q=16;for(let i=0;i<N;i++){const[a,b,w,h]=alvo[i],k=Math.hypot(Math.max(a-x,0,x-a-w),Math.max(b-y,0,y-b-h));if(k<q){q=k;m=i}}sel=m;ficha();pinta()};
+
+/* evolução */
+function mostra(){const v=PRIO.valor(c,ini),q=v/base-1,padrao=+$('or').value===100&&+$('eq').value===100;$('vv').textContent=mi(v);$('vt').textContent=`de prejuízo evitado. ${q>.0005?pc(q)+' a mais que':'Partindo de'} a planilha, que evita ${mi(base)}.`;
+ const mx=Math.max(...curva,padrao?D.servidor.valor:0),mn=Math.min(...curva)*.995,X=i=>i/Math.max(curva.length-1,1)*330,Y=v=>86-(v-mn)/(mx-mn||1)*76;$('cv').innerHTML=(padrao?`<path d="M0 ${Y(D.servidor.valor)}H330" stroke="#aab3bd" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>`:'')+`<path d="M${curva.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="#ff5a1f" stroke-width="4" vector-effect="non-scaling-stroke"/>`;
+ $('gn').textContent=(padrao?`Linha tracejada: versão completa do algoritmo, ${mi(D.servidor.valor)}, a ${pc(D.servidor.distancia)} do teto. `:'')+'Carteira simulada de 120 obras. Faixas mais claras são meses de chuva.'}
+function evolui(){cancelAnimationFrame(rod);c=carteira();d=PRIO.matriz(c);const p=PRIO.simples(d);ini=[...p.ini];base=PRIO.valor(c,ini);curva=[base];sel=-1;ficha();move();mostra();
+ const ger=PRIO.genetico(d,7+Math.floor(performance.now()),{populacao:12,geracoes:60,filhos:3,busca_inicial:calmo?500:900,busca_passos:1500,parada:14});let falta0=OB.some((o,i)=>o.prazo!=null&&ini[i]<0),m=-1e9;
+ (function passo(){const t=performance.now();let r;do{r=ger.next();if(r.done)break;const x=r.value;if(x.melhor>m+1e-6){m=x.melhor;if(m>0){ini=[...x.ini];curva.push(PRIO.valor(c,ini));move();mostra();if(sel>=0)ficha()}}else if(curva.length>1)curva.push(curva[curva.length-1])}while(performance.now()-t<14);
+  if(!r.done){$('ev').textContent=r.value.nascendo?'Criando planos…':`Geração ${r.value.geracao}`;rod=requestAnimationFrame(passo)}else{$('ev').textContent='Evoluir de novo';mostra();const falta=OB.filter((o,i)=>o.prazo!=null&&ini[i]<0).length;if(falta)$('vt').textContent=`de prejuízo evitado, mas ${falta} obra${falta>1?'s':''} com prazo legal não cabe${falta>1?'m':''} com esses recursos.`}})()}
+const rot=()=>{$('oo').textContent=mi(C0.orcamento.reduce((a,b)=>a+b)*$('or').value/100)+' no ano';$('oe').textContent=nf(REG.reduce((a,r)=>a+Math.max(1,Math.round(C0.equipes[r][0]*$('eq').value/100)),0))};
+$('or').oninput=$('eq').oninput=rot;$('or').onchange=$('eq').onchange=evolui;$('ev').onclick=evolui;rot();
+c=carteira();d=PRIO.matriz(c);ini=[...PRIO.simples(d).ini];mede();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;mede()}});document.fonts?.ready.then(pinta);evolui();
+
+/* ganho e prova */
+const T=D.teste,G=T.ganho_sobre_planilha;
+$('ns').innerHTML=[[`+${pc(G.media)}`,`de prejuízo evitado com os mesmos recursos. Faixa de ${pc(G.ic[0])} a ${pc(G.ic[1])} em ${T.carteiras} carteiras novas`],[pc(T.distancia_genetico.media),`é o que falta, em média, para o melhor plano possível. A planilha fica a ${pc(T.distancia_planilha.media)}`],[nf(T.segundos_genetico)+' s',`para montar um plano de 120 obras, com o motivo de cada obra que ficou de fora`]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const calc=()=>{const v=+$('ev1').value;$('o1').textContent=`R$ ${v} mi`;$('r1').textContent=mi(v*1000*G.media);$('r2').textContent=`a mais por ano com a mesma verba. Faixa de ${mi(v*1000*G.ic[0])} a ${mi(v*1000*G.ic[1])}.`};$('ev1').oninput=calc;calc();
+{const R=[...D.carteiras].sort((a,b)=>a.p-b.p),E=innerWidth<620,w=E?390:1200,h=E?11:13,mn=Math.floor(Math.min(...R.map(r=>r.p))*50)/50,X=v=>12+(v-mn)/(1-mn)*(w-24);let s='';const top=62;for(let v=mn;v<1.0001;v+=E?.06:.02){const t=Math.min(v,1);s+=`<path d="M${X(t)} ${top-14}V${top+R.length*h}" stroke="#c9cfd6"/><text x="${X(t)}" y="${top-22}" font-size="15" fill="#525a63" text-anchor="${t>.995?'end':t<mn+.001?'start':'middle'}">${nf(t*100)}%${t>.995?' do teto':''}</text>`}
+ R.forEach((r,i)=>{const y=top+i*h+5;s+=`<path d="M${X(r.p)} ${y}H${X(r.g)}" stroke="#ff5a1f" stroke-width="3" opacity=".45"/><circle cx="${X(r.p)}" cy="${y}" r="4.6" fill="#525a63"/>`+(r.e?`<circle cx="${X(r.e)}" cy="${y}" r="6" fill="none" stroke="#15171a" stroke-width="2"/>`:'')+`<circle cx="${X(r.g)}" cy="${y}" r="4.6" fill="#ff5a1f"/>`});
+ $('pt').innerHTML=`<svg viewBox="0 0 ${w} ${top+R.length*h+8}" role="img" aria-label="Distância de cada plano até o teto">${s}</svg><div class="leg" style="margin:14px 0 0"><span><i style="background:#525a63;border-radius:50%"></i>Planilha</span><span><i style="background:#ff5a1f;border-radius:50%"></i>PRIO</span><span><i style="box-shadow:inset 0 0 0 2px #15171a;border-radius:50%"></i>Programação inteira sozinha, ${D.limite} s</span></div>`}
+$('pn').textContent=D.leitura;$('tn').textContent=D.leitura_escala;
+$('tb').innerHTML='<table><thead><tr><th>Obras</th><th class="d">PRIO sobre a planilha</th><th class="d">PRIO até o teto</th><th class="d">Exato até o teto</th><th class="d">Tempo do PRIO</th></tr></thead><tbody>'+D.escala.map(e=>`<tr><td>${e.n}</td><td class="d">+${pc(e.ganho)}</td><td class="d">${pc(e.g)}</td><td class="d">${e.e==null?'sem plano':pc(e.e)}</td><td class="d">${nf(e.s)} s</td></tr>`).join('')+'</tbody></table>';
+$('l1').innerHTML=D.limites.map(x=>`<li>${x}</li>`).join('');$('csv').textContent=D.csv;
+}
+</script>
+</body>
+</html>

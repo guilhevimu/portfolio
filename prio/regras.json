@@ -2,6 +2,20 @@
   "meses": 12,
   "horizonte_valor": 24,
   "partida_relaxada": true,
-  "genetico": {"populacao": 16, "geracoes": 40, "filhos": 4, "busca_inicial": 3000, "busca_passos": 8000, "calor": 0.001, "parada": 10, "cruzamento": "exato", "livres": 40, "segundos_filho": 1.0},
-  "exato": {"segundos": 60}
+  "genetico": {
+    "populacao": 16,
+    "geracoes": 40,
+    "filhos": 4,
+    "busca_inicial": 3000,
+    "busca_passos": 8000,
+    "calor": 0.001,
+    "parada": 10,
+    "cruzamento": "exato",
+    "livres": 30,
+    "segundos_filho": 1.0,
+    "segundos": 60
+  },
+  "exato": {
+    "segundos": 60
+  }
 }

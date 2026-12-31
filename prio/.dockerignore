@@ -1,0 +1,4 @@
+*
+!*.py
+!regras.json
+!requirements.txt

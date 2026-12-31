@@ -1,6 +1,7 @@
 """Gera carteiras simuladas de obras. Nada aqui veio de empresa."""
 import json
 import numpy as np
+import exato, motor
 
 REGIONAIS = ["Litoral", "Agreste", "Brejo", "Cariri", "Sertão"]
 # mês 0 = janeiro. Meses de chuva inventados por regional, só para a regra existir.
@@ -30,7 +31,7 @@ def gerar(semente, n=120, meses=12):
         custo = float(np.round(med * np.exp(r.normal(0, 0.45)), 0))
         obras.append(dict(
             id=f"OB-{i + 1:03d}", nome=t, familia=fam, regional=reg,
-            subestacao=f"{reg[:3].upper()}-{r.integers(1, 5)}", custo=custo,
+            subestacao=f"{reg[:3].upper()}-{r.integers(1, max(4, n // 30) + 1)}", custo=custo,
             valor_mes=float(np.round(custo * taxa * np.exp(r.normal(0, 0.6)), 1)),
             duracao=int(r.integers(dur[0], dur[1] + 1)), equipes=int(r.integers(eq[0], eq[1] + 1)),
             desligamento=bool(r.random() < desl), exposta=bool(exp and r.random() < 0.7),
@@ -64,8 +65,32 @@ def gerar(semente, n=120, meses=12):
     orc = [round(base * f, 0) for f in (0.7, 0.8, 0.9, 1, 1.05, 1.1, 1.1, 1.1, 1.1, 1.1, 1.05, 1.0)][:meses]
     carga = {g: sum(o["equipes"] * o["duracao"] for o in obras if o["regional"] == g) for g in REGIONAIS}
     eqp = {g: max(4, int(np.ceil(carga[g] * 0.60 / meses))) for g in REGIONAIS}
-    return dict(nome=f"simulada-{n}-{semente}", simulada=True, meses=meses, horizonte_valor=24, orcamento=orc,
+    # o que já começou e o que tem prazo legal precisa caber: o mês nunca vale menos que 1,5 vez esse compromisso
+    fixas = [o for o in obras if o["inicio_fixo"] is not None]
+    legal = sum(o["custo"] for o in obras if o["prazo"]) / meses
+    for t in range(meses):
+        piso = 1.5 * (sum(o["custo"] / o["duracao"] for o in fixas if t < o["duracao"]) + legal)
+        orc[t] = max(orc[t], round(piso, 0))
+    for o in fixas:
+        eqp[o["regional"]] = max(eqp[o["regional"]], sum(x["equipes"] for x in fixas if x["regional"] == o["regional"]) + 3)
+    c = dict(nome=f"simulada-{n}-{semente}", simulada=True, meses=meses, horizonte_valor=24, orcamento=orc,
                 equipes={g: [eqp[g]] * meses for g in REGIONAIS}, chuva=CHUVA, obras=obras)
+    # se os prazos legais não cabem juntos nem em teoria, afrouxa o mais caro por mês até caber
+    while not _cabem_os_prazos(c):
+        o = max((o for o in obras if o["prazo"]), key=lambda o: o["custo"] / o["duracao"])
+        o["prazo"] = o["motivo_prazo"] = None
+    return c
+
+
+def _cabem_os_prazos(c):
+    por = {o["id"]: o for o in c["obras"]}
+    fica = {o["id"] for o in c["obras"] if o["prazo"] or o["inicio_fixo"] is not None}
+    for k in list(fica):
+        while por[k]["depende_de"]:
+            k = por[k]["depende_de"]
+            fica.add(k)
+    so = dict(c, obras=[{**o, "valor_mes": 1.0, "prazo": o["prazo"] or c["meses"]} for o in c["obras"] if o["id"] in fica])
+    return exato.resolver(motor.matriz(so), 60, folga=1.0)["valor"] is not None
 
 
 if __name__ == "__main__":

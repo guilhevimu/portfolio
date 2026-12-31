@@ -1,7 +1,7 @@
 name: testes
 on:
   push:
-    paths: ["vendas/**", "drone/**", "lorcana/**", ".github/workflows/testes.yml"]
+    paths: ["vendas/**", "drone/**", "lorcana/**", "prio/**", "sisdrones/**", ".github/workflows/testes.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,3 +46,24 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install numpy pytest
       - run: python -m pytest -q lorcana
+  prio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r prio/requirements-teste.txt
+      - run: python -m pytest -q prio
+      - name: Sobe a API no contêiner e pede um plano
+        run: |
+          docker build -q -t prio prio
+          docker run -d --name prio -p 8000:8000 -e PRIO_CHAVE=teste prio
+          for i in $(seq 40); do curl -sf localhost:8000/saude && break; sleep 1; done
+          python -c "
+          import json, sys; sys.path.insert(0, 'prio'); import carteira
+          json.dump(dict(carteira=carteira.gerar(5, 60)), open('/tmp/p.json', 'w'))"
+          id=$(curl -sf -H 'X-Chave: teste' -H 'Content-Type: application/json' -d @/tmp/p.json localhost:8000/rodadas | python -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          for i in $(seq 60); do curl -sf -H 'X-Chave: teste' localhost:8000/rodadas/$id > /tmp/r.json; grep -q '"pronta"\|"erro"' /tmp/r.json && break; sleep 3; done
+          python -c "
+          import json; r = json.load(open('/tmp/r.json')); assert r['situacao'] == 'pronta' and not r['plano']['violacoes'], r
+          print(len(r['plano']['ordem']), 'obras na fila,', len(r['plano']['fora']), 'para depois')"
