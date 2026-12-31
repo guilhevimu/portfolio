@@ -1,6 +1,6 @@
 <img src="capas/capa.svg" width="100%" alt="Guilherme Vieira Muniz. Uso dados para decidir melhor: a quem vender, quando agir, o que contar. Mapa animado com os casos reais de dengue em 155 cidades do Brasil.">
 
-Sou estatístico, cientista de dados e faço mestrado em Modelos de Decisão e Saúde na UFPB, em João Pessoa. Cada projeto abaixo diz o que se ganha, como foi medido e onde falha.
+Sou estatístico, cientista de dados e mestre em Modelos de Decisão e Saúde pela UFPB, em João Pessoa. Cada projeto abaixo diz o que se ganha, como foi medido e onde falha.
 
 <a href="vendas"><img src="capas/vendas.svg" width="100%" alt="Vendas: mais 852 dólares a cada 1.000 clientes contatados, medidos por sorteio."></a>
 
