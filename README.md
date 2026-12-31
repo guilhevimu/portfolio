@@ -2,7 +2,14 @@
 
 Sou estatístico, cientista de dados e mestre em Modelos de Decisão e Saúde pela UFPB, em João Pessoa. Cada projeto abaixo diz o que se ganha, como foi medido e onde falha.
 
-<a href="vendas"><img src="capas/vendas.svg" width="100%" alt="Vendas: mais 852 dólares a cada 1.000 clientes contatados, medidos por sorteio."></a>
+<a href="portao"><img src="capas/portao.svg" width="100%" alt="Portão para LLM: com 10 casos, 44% das pioras passam. Pelo Portão passam 0,7%."></a>
+
+**A versão nova do LLM pode ir ao ar?** Portão estatístico para GitHub Actions, testado com 178 sistemas reais. Libera 99% das versões boas e roda 70% menos casos. [Ver projeto](portao)
+
+<a href="prio"><img src="capas/prio.svg" width="100%" alt="PRIO: algoritmo genético que ordena obras e evita 13% mais prejuízo que a planilha, em 30 carteiras simuladas."></a>
+
+**Qual obra da rede elétrica vem antes.** Algoritmo genético com oito regras de negócio, API e troca de arquivos entre AWS e OCI. Carteiras simuladas, comparadas com a melhor solução possível. [Ver projeto](prio)
+
 
 **Quanto a campanha vendeu de verdade.** Experimento com sorteio: o ganho fica entre US$ 458 e US$ 1.279 a cada 1.000 clientes. Inclui calculadora de retorno. [Ver projeto](vendas)
 
@@ -25,7 +32,7 @@ Sou estatístico, cientista de dados e mestre em Modelos de Decisão e Saúde pe
 ## Como eu trabalho
 
 1. **Regra antes do resultado.** O protocolo entra no histórico antes de abrir o teste.
-2. **Contra o mais simples.** Um modelo só fica se vencer a regra de uma linha. Em vendas, a tabela ganhou, e ficou a tabela.
+2. **Contra o mais simples.** Um modelo só fica se vencer a regra de uma linha. Em vendas, a tabela ganhou, e ficou a tabela. No PRIO, a programação inteira empatou, e está escrito.
 3. **Ganho em dinheiro, horas ou ação evitada.** Com faixa de incerteza e hipóteses à vista.
 4. **O erro aparece ao lado do acerto.**
 5. **Tudo se refaz.** Dado público conferido por hash e testes automáticos a cada mudança.
@@ -34,6 +41,9 @@ Sou estatístico, cientista de dados e mestre em Modelos de Decisão e Saúde pe
 
 | Pasta | Conteúdo |
 |---|---|
+| [`portao/`](portao) | Portão de liberação para LLM: ferramenta, etapa de GitHub Actions, protocolo e testes |
+| [`prio/`](prio) | Ordem de obras: algoritmo genético, API, ponte AWS e OCI, protocolo e testes |
+| [`sisdrones/`](sisdrones) | Defeitos em isoladores: treino, detector no navegador, protocolo e testes |
 | [`vendas/`](vendas) | Experimento de campanha, página com calculadora, protocolo e testes |
 | [`drone/`](drone) | Contagem de veículos, página com varredura, protocolo e testes |
 | [`lorcana/`](lorcana) | Cálculo do laboratório de decks |
