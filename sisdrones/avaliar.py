@@ -89,6 +89,7 @@ def principal():
                            alvoquebra=[int((tipo == t).sum()) for t in (1, 2)], ordem=[int((casar(d["caixas"][:m], alvo, IOU) >= 0).sum()) for m in range(1, 11)],
                            isolador=[int((casar(q["isolador"]["caixas"][q["isolador"]["nota"] > 0.3], alvo_tudo[o["classes"] == 0], 0.5) >= 0).sum()), int((o["classes"] == 0).sum())]))
         guarda[b] = dict(img=o["img"], versao=o["versao"], n=n, caixas=d["caixas"][:n].round(1).tolist(), nota=d["nota"][:n].round(3).tolist(), tipo=d["tipo"][:n].tolist(),
+                         todas=d["caixas"][:10].round(1).tolist(), todas_nota=d["nota"][:10].round(3).tolist(), todas_tipo=d["tipo"][:10].tolist(),
                          isolador=q["isolador"]["caixas"][q["isolador"]["nota"] > 0.3].round(1).tolist(), alvo=alvo.round(1).tolist(), alvo_tipo=tipo.tolist(), casou=k.tolist())
     v = lambda c: np.array([x[c] for x in linhas], float)
     g = [x["g"] for x in linhas]
