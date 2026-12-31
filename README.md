@@ -13,6 +13,7 @@ Sou estatístico, cientista de dados e mestre em Modelos de Decisão e Saúde pe
 <a href="sisdrones"><img src="capas/sisdrones.svg" width="100%" alt="SisDrones: acha 75% dos defeitos marcados em isoladores olhando 4% da foto."></a>
 
 **Onde olhar primeiro na rede elétrica.** Defeitos em isoladores fotografados por drone, com o detector rodando no navegador. Também mostra que a separação pública destas fotos infla a nota em 17 pontos. [Ver projeto](sisdrones)
+
 <a href="vendas"><img src="capas/vendas.svg" width="100%" alt="Vendas: mais 852 dólares a cada 1.000 clientes contatados, medidos por sorteio."></a>
 
 **Quanto a campanha vendeu de verdade.** Experimento com sorteio: o ganho fica entre US$ 458 e US$ 1.279 a cada 1.000 clientes. Inclui calculadora de retorno. [Ver projeto](vendas)
