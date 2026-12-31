@@ -1,0 +1,1054 @@
+{
+ "carteira": "simulada-120-1001",
+ "sha256_carteira": "1da6a90694c530c047e9cd9edcd243b040fc655a4e75ac7ced1c8694ea92034c",
+ "semente": 0,
+ "prejuizo_evitado": 48830.0,
+ "planilha": {
+  "prejuizo_evitado": 43735.5,
+  "prazos_perdidos": 1
+ },
+ "teto": 49230.1,
+ "distancia_do_teto": 0.0081,
+ "violacoes": [],
+ "ordem": [
+  {
+   "posicao": 1,
+   "id": "OB-068",
+   "nome": "Ligação de alimentadores",
+   "regional": "Brejo",
+   "mes_inicio": 1,
+   "mes_fim": 2,
+   "custo": 525.0,
+   "prazo": null
+  },
+  {
+   "posicao": 2,
+   "id": "OB-032",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 1,
+   "mes_fim": 1,
+   "custo": 177.0,
+   "prazo": null
+  },
+  {
+   "posicao": 3,
+   "id": "OB-120",
+   "nome": "Troca de postes",
+   "regional": "Sertão",
+   "mes_inicio": 1,
+   "mes_fim": 1,
+   "custo": 351.0,
+   "prazo": null
+  },
+  {
+   "posicao": 4,
+   "id": "OB-029",
+   "nome": "Troca de postes",
+   "regional": "Litoral",
+   "mes_inicio": 1,
+   "mes_fim": 2,
+   "custo": 189.0,
+   "prazo": null
+  },
+  {
+   "posicao": 5,
+   "id": "OB-061",
+   "nome": "Religador automático",
+   "regional": "Agreste",
+   "mes_inicio": 1,
+   "mes_fim": 1,
+   "custo": 110.0,
+   "prazo": null
+  },
+  {
+   "posicao": 6,
+   "id": "OB-059",
+   "nome": "Rede protegida",
+   "regional": "Agreste",
+   "mes_inicio": 1,
+   "mes_fim": 3,
+   "custo": 827.0,
+   "prazo": null
+  },
+  {
+   "posicao": 7,
+   "id": "OB-115",
+   "nome": "Religador automático",
+   "regional": "Litoral",
+   "mes_inicio": 1,
+   "mes_fim": 1,
+   "custo": 67.0,
+   "prazo": null
+  },
+  {
+   "posicao": 8,
+   "id": "OB-073",
+   "nome": "Alimentador novo",
+   "regional": "Agreste",
+   "mes_inicio": 1,
+   "mes_fim": 4,
+   "custo": 1536.0,
+   "prazo": null
+  },
+  {
+   "posicao": 9,
+   "id": "OB-052",
+   "nome": "Troca de postes",
+   "regional": "Brejo",
+   "mes_inicio": 1,
+   "mes_fim": 2,
+   "custo": 282.0,
+   "prazo": null
+  },
+  {
+   "posicao": 10,
+   "id": "OB-031",
+   "nome": "Alimentador novo",
+   "regional": "Litoral",
+   "mes_inicio": 1,
+   "mes_fim": 3,
+   "custo": 1302.0,
+   "prazo": null
+  },
+  {
+   "posicao": 11,
+   "id": "OB-117",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 2,
+   "mes_fim": 2,
+   "custo": 85.0,
+   "prazo": null
+  },
+  {
+   "posicao": 12,
+   "id": "OB-012",
+   "nome": "Religador automático",
+   "regional": "Cariri",
+   "mes_inicio": 2,
+   "mes_fim": 2,
+   "custo": 116.0,
+   "prazo": null
+  },
+  {
+   "posicao": 13,
+   "id": "OB-060",
+   "nome": "Ligação de alimentadores",
+   "regional": "Litoral",
+   "mes_inicio": 2,
+   "mes_fim": 2,
+   "custo": 741.0,
+   "prazo": null
+  },
+  {
+   "posicao": 14,
+   "id": "OB-022",
+   "nome": "Rede protegida",
+   "regional": "Agreste",
+   "mes_inicio": 2,
+   "mes_fim": 4,
+   "custo": 310.0,
+   "prazo": 9
+  },
+  {
+   "posicao": 15,
+   "id": "OB-094",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 3,
+   "mes_fim": 3,
+   "custo": 160.0,
+   "prazo": null
+  },
+  {
+   "posicao": 16,
+   "id": "OB-006",
+   "nome": "Alimentador novo",
+   "regional": "Litoral",
+   "mes_inicio": 3,
+   "mes_fim": 4,
+   "custo": 1834.0,
+   "prazo": null
+  },
+  {
+   "posicao": 17,
+   "id": "OB-092",
+   "nome": "Religador automático",
+   "regional": "Sertão",
+   "mes_inicio": 3,
+   "mes_fim": 3,
+   "custo": 229.0,
+   "prazo": null
+  },
+  {
+   "posicao": 18,
+   "id": "OB-014",
+   "nome": "Alimentador novo",
+   "regional": "Cariri",
+   "mes_inicio": 3,
+   "mes_fim": 4,
+   "custo": 902.0,
+   "prazo": 6
+  },
+  {
+   "posicao": 19,
+   "id": "OB-043",
+   "nome": "Ligação de alimentadores",
+   "regional": "Litoral",
+   "mes_inicio": 4,
+   "mes_fim": 5,
+   "custo": 243.0,
+   "prazo": null
+  },
+  {
+   "posicao": 20,
+   "id": "OB-087",
+   "nome": "Ligação de alimentadores",
+   "regional": "Sertão",
+   "mes_inicio": 4,
+   "mes_fim": 5,
+   "custo": 475.0,
+   "prazo": null
+  },
+  {
+   "posicao": 21,
+   "id": "OB-035",
+   "nome": "Rede protegida",
+   "regional": "Litoral",
+   "mes_inicio": 4,
+   "mes_fim": 4,
+   "custo": 1062.0,
+   "prazo": null
+  },
+  {
+   "posicao": 22,
+   "id": "OB-008",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 5,
+   "mes_fim": 5,
+   "custo": 156.0,
+   "prazo": null
+  },
+  {
+   "posicao": 23,
+   "id": "OB-040",
+   "nome": "Ligação de alimentadores",
+   "regional": "Agreste",
+   "mes_inicio": 5,
+   "mes_fim": 5,
+   "custo": 539.0,
+   "prazo": null
+  },
+  {
+   "posicao": 24,
+   "id": "OB-116",
+   "nome": "Rede protegida",
+   "regional": "Sertão",
+   "mes_inicio": 5,
+   "mes_fim": 6,
+   "custo": 707.0,
+   "prazo": null
+  },
+  {
+   "posicao": 25,
+   "id": "OB-078",
+   "nome": "Ligação de alimentadores",
+   "regional": "Cariri",
+   "mes_inicio": 5,
+   "mes_fim": 6,
+   "custo": 515.0,
+   "prazo": null
+  },
+  {
+   "posicao": 26,
+   "id": "OB-042",
+   "nome": "Rede protegida",
+   "regional": "Sertão",
+   "mes_inicio": 5,
+   "mes_fim": 6,
+   "custo": 1235.0,
+   "prazo": null
+  },
+  {
+   "posicao": 27,
+   "id": "OB-007",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 5,
+   "mes_fim": 5,
+   "custo": 137.0,
+   "prazo": null
+  },
+  {
+   "posicao": 28,
+   "id": "OB-009",
+   "nome": "Alimentador novo",
+   "regional": "Cariri",
+   "mes_inicio": 5,
+   "mes_fim": 7,
+   "custo": 2384.0,
+   "prazo": null
+  },
+  {
+   "posicao": 29,
+   "id": "OB-055",
+   "nome": "Troca de condutor",
+   "regional": "Agreste",
+   "mes_inicio": 5,
+   "mes_fim": 7,
+   "custo": 484.0,
+   "prazo": 7
+  },
+  {
+   "posicao": 30,
+   "id": "OB-038",
+   "nome": "Religador automático",
+   "regional": "Litoral",
+   "mes_inicio": 5,
+   "mes_fim": 5,
+   "custo": 96.0,
+   "prazo": 5
+  },
+  {
+   "posicao": 31,
+   "id": "OB-109",
+   "nome": "Troca de condutor",
+   "regional": "Sertão",
+   "mes_inicio": 6,
+   "mes_fim": 7,
+   "custo": 550.0,
+   "prazo": null
+  },
+  {
+   "posicao": 32,
+   "id": "OB-105",
+   "nome": "Ligação de alimentadores",
+   "regional": "Litoral",
+   "mes_inicio": 6,
+   "mes_fim": 6,
+   "custo": 498.0,
+   "prazo": null
+  },
+  {
+   "posicao": 33,
+   "id": "OB-100",
+   "nome": "Ligação de alimentadores",
+   "regional": "Brejo",
+   "mes_inicio": 6,
+   "mes_fim": 7,
+   "custo": 912.0,
+   "prazo": null
+  },
+  {
+   "posicao": 34,
+   "id": "OB-082",
+   "nome": "Religador automático",
+   "regional": "Agreste",
+   "mes_inicio": 6,
+   "mes_fim": 6,
+   "custo": 68.0,
+   "prazo": null
+  },
+  {
+   "posicao": 35,
+   "id": "OB-102",
+   "nome": "Ligação de alimentadores",
+   "regional": "Cariri",
+   "mes_inicio": 6,
+   "mes_fim": 7,
+   "custo": 289.0,
+   "prazo": null
+  },
+  {
+   "posicao": 36,
+   "id": "OB-112",
+   "nome": "Ligação de alimentadores",
+   "regional": "Sertão",
+   "mes_inicio": 7,
+   "mes_fim": 8,
+   "custo": 700.0,
+   "prazo": null
+  },
+  {
+   "posicao": 37,
+   "id": "OB-067",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 7,
+   "mes_fim": 7,
+   "custo": 213.0,
+   "prazo": null
+  },
+  {
+   "posicao": 38,
+   "id": "OB-085",
+   "nome": "Ligação de alimentadores",
+   "regional": "Agreste",
+   "mes_inicio": 7,
+   "mes_fim": 7,
+   "custo": 155.0,
+   "prazo": null
+  },
+  {
+   "posicao": 39,
+   "id": "OB-020",
+   "nome": "Religador automático",
+   "regional": "Cariri",
+   "mes_inicio": 7,
+   "mes_fim": 7,
+   "custo": 278.0,
+   "prazo": null
+  },
+  {
+   "posicao": 40,
+   "id": "OB-086",
+   "nome": "Ligação de alimentadores",
+   "regional": "Sertão",
+   "mes_inicio": 7,
+   "mes_fim": 7,
+   "custo": 546.0,
+   "prazo": null
+  },
+  {
+   "posicao": 41,
+   "id": "OB-050",
+   "nome": "Religador automático",
+   "regional": "Litoral",
+   "mes_inicio": 7,
+   "mes_fim": 7,
+   "custo": 242.0,
+   "prazo": null
+  },
+  {
+   "posicao": 42,
+   "id": "OB-002",
+   "nome": "Alimentador novo",
+   "regional": "Litoral",
+   "mes_inicio": 8,
+   "mes_fim": 10,
+   "custo": 1570.0,
+   "prazo": null
+  },
+  {
+   "posicao": 43,
+   "id": "OB-017",
+   "nome": "Religador automático",
+   "regional": "Agreste",
+   "mes_inicio": 8,
+   "mes_fim": 8,
+   "custo": 88.0,
+   "prazo": null
+  },
+  {
+   "posicao": 44,
+   "id": "OB-098",
+   "nome": "Rede protegida",
+   "regional": "Agreste",
+   "mes_inicio": 8,
+   "mes_fim": 10,
+   "custo": 494.0,
+   "prazo": null
+  },
+  {
+   "posicao": 45,
+   "id": "OB-069",
+   "nome": "Rede protegida",
+   "regional": "Cariri",
+   "mes_inicio": 8,
+   "mes_fim": 8,
+   "custo": 586.0,
+   "prazo": null
+  },
+  {
+   "posicao": 46,
+   "id": "OB-028",
+   "nome": "Ligação de alimentadores",
+   "regional": "Litoral",
+   "mes_inicio": 8,
+   "mes_fim": 9,
+   "custo": 186.0,
+   "prazo": null
+  },
+  {
+   "posicao": 47,
+   "id": "OB-076",
+   "nome": "Ligação de alimentadores",
+   "regional": "Agreste",
+   "mes_inicio": 8,
+   "mes_fim": 9,
+   "custo": 465.0,
+   "prazo": null
+  },
+  {
+   "posicao": 48,
+   "id": "OB-106",
+   "nome": "Ligação de alimentadores",
+   "regional": "Brejo",
+   "mes_inicio": 8,
+   "mes_fim": 8,
+   "custo": 767.0,
+   "prazo": null
+  },
+  {
+   "posicao": 49,
+   "id": "OB-113",
+   "nome": "Troca de condutor",
+   "regional": "Cariri",
+   "mes_inicio": 8,
+   "mes_fim": 10,
+   "custo": 448.0,
+   "prazo": null
+  },
+  {
+   "posicao": 50,
+   "id": "OB-011",
+   "nome": "Rede protegida",
+   "regional": "Agreste",
+   "mes_inicio": 8,
+   "mes_fim": 10,
+   "custo": 531.0,
+   "prazo": 10
+  },
+  {
+   "posicao": 51,
+   "id": "OB-048",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 8,
+   "mes_fim": 8,
+   "custo": 109.0,
+   "prazo": 11
+  },
+  {
+   "posicao": 52,
+   "id": "OB-074",
+   "nome": "Troca de condutor",
+   "regional": "Sertão",
+   "mes_inicio": 8,
+   "mes_fim": 9,
+   "custo": 542.0,
+   "prazo": 9
+  },
+  {
+   "posicao": 53,
+   "id": "OB-054",
+   "nome": "Ligação de alimentadores",
+   "regional": "Litoral",
+   "mes_inicio": 8,
+   "mes_fim": 9,
+   "custo": 232.0,
+   "prazo": 9
+  },
+  {
+   "posicao": 54,
+   "id": "OB-063",
+   "nome": "Ligação de alimentadores",
+   "regional": "Sertão",
+   "mes_inicio": 9,
+   "mes_fim": 10,
+   "custo": 672.0,
+   "prazo": null
+  },
+  {
+   "posicao": 55,
+   "id": "OB-091",
+   "nome": "Ligação de alimentadores",
+   "regional": "Cariri",
+   "mes_inicio": 9,
+   "mes_fim": 10,
+   "custo": 379.0,
+   "prazo": null
+  },
+  {
+   "posicao": 56,
+   "id": "OB-030",
+   "nome": "Alimentador novo",
+   "regional": "Brejo",
+   "mes_inicio": 9,
+   "mes_fim": 11,
+   "custo": 1114.0,
+   "prazo": null
+  },
+  {
+   "posicao": 57,
+   "id": "OB-010",
+   "nome": "Ligação de alimentadores",
+   "regional": "Brejo",
+   "mes_inicio": 9,
+   "mes_fim": 9,
+   "custo": 851.0,
+   "prazo": null
+  },
+  {
+   "posicao": 58,
+   "id": "OB-036",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 9,
+   "mes_fim": 9,
+   "custo": 77.0,
+   "prazo": null
+  },
+  {
+   "posicao": 59,
+   "id": "OB-058",
+   "nome": "Religador automático",
+   "regional": "Agreste",
+   "mes_inicio": 9,
+   "mes_fim": 9,
+   "custo": 84.0,
+   "prazo": 11
+  },
+  {
+   "posicao": 60,
+   "id": "OB-004",
+   "nome": "Alimentador novo",
+   "regional": "Sertão",
+   "mes_inicio": 10,
+   "mes_fim": 12,
+   "custo": 1454.0,
+   "prazo": null
+  },
+  {
+   "posicao": 61,
+   "id": "OB-005",
+   "nome": "Religador automático",
+   "regional": "Agreste",
+   "mes_inicio": 10,
+   "mes_fim": 10,
+   "custo": 102.0,
+   "prazo": null
+  },
+  {
+   "posicao": 62,
+   "id": "OB-016",
+   "nome": "Ligação de alimentadores",
+   "regional": "Sertão",
+   "mes_inicio": 10,
+   "mes_fim": 10,
+   "custo": 689.0,
+   "prazo": null
+  },
+  {
+   "posicao": 63,
+   "id": "OB-021",
+   "nome": "Troca de postes",
+   "regional": "Agreste",
+   "mes_inicio": 10,
+   "mes_fim": 11,
+   "custo": 435.0,
+   "prazo": null
+  },
+  {
+   "posicao": 64,
+   "id": "OB-075",
+   "nome": "Rede protegida",
+   "regional": "Litoral",
+   "mes_inicio": 10,
+   "mes_fim": 11,
+   "custo": 439.0,
+   "prazo": 11
+  },
+  {
+   "posicao": 65,
+   "id": "OB-039",
+   "nome": "Ligação de alimentadores",
+   "regional": "Cariri",
+   "mes_inicio": 11,
+   "mes_fim": 12,
+   "custo": 427.0,
+   "prazo": null
+  },
+  {
+   "posicao": 66,
+   "id": "OB-019",
+   "nome": "Rede protegida",
+   "regional": "Litoral",
+   "mes_inicio": 11,
+   "mes_fim": 12,
+   "custo": 854.0,
+   "prazo": null
+  },
+  {
+   "posicao": 67,
+   "id": "OB-107",
+   "nome": "Troca de postes",
+   "regional": "Sertão",
+   "mes_inicio": 11,
+   "mes_fim": 12,
+   "custo": 248.0,
+   "prazo": null
+  },
+  {
+   "posicao": 68,
+   "id": "OB-111",
+   "nome": "Alimentador novo",
+   "regional": "Sertão",
+   "mes_inicio": 11,
+   "mes_fim": 12,
+   "custo": 2310.0,
+   "prazo": null
+  },
+  {
+   "posicao": 69,
+   "id": "OB-037",
+   "nome": "Troca de condutor",
+   "regional": "Litoral",
+   "mes_inicio": 11,
+   "mes_fim": 12,
+   "custo": 470.0,
+   "prazo": null
+  },
+  {
+   "posicao": 70,
+   "id": "OB-065",
+   "nome": "Troca de postes",
+   "regional": "Litoral",
+   "mes_inicio": 12,
+   "mes_fim": 12,
+   "custo": 248.0,
+   "prazo": null
+  },
+  {
+   "posicao": 71,
+   "id": "OB-081",
+   "nome": "Troca de postes",
+   "regional": "Agreste",
+   "mes_inicio": 12,
+   "mes_fim": 12,
+   "custo": 220.0,
+   "prazo": null
+  },
+  {
+   "posicao": 72,
+   "id": "OB-049",
+   "nome": "Religador automático",
+   "regional": "Brejo",
+   "mes_inicio": 12,
+   "mes_fim": 12,
+   "custo": 188.0,
+   "prazo": null
+  }
+ ],
+ "fora": [
+  {
+   "id": "OB-001",
+   "nome": "Troca de condutor",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 2
+  },
+  {
+   "id": "OB-003",
+   "nome": "Ligação de alimentadores",
+   "motivo": "a outra solução do mesmo problema entrou",
+   "mes_mais_perto": null
+  },
+  {
+   "id": "OB-013",
+   "nome": "Troca de condutor",
+   "motivo": "subestação já tem obra com desligamento e falta orçamento",
+   "mes_mais_perto": 5
+  },
+  {
+   "id": "OB-015",
+   "nome": "Subestação nova",
+   "motivo": "subestação já tem obra com desligamento e falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-018",
+   "nome": "Religador automático",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 3
+  },
+  {
+   "id": "OB-023",
+   "nome": "Alimentador novo",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-024",
+   "nome": "Rede protegida",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 8
+  },
+  {
+   "id": "OB-025",
+   "nome": "Troca de transformador",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 6
+  },
+  {
+   "id": "OB-026",
+   "nome": "Troca de condutor",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-027",
+   "nome": "Troca de condutor",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 11
+  },
+  {
+   "id": "OB-033",
+   "nome": "Troca de condutor",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-034",
+   "nome": "Rede protegida",
+   "motivo": "a outra solução do mesmo problema entrou",
+   "mes_mais_perto": null
+  },
+  {
+   "id": "OB-041",
+   "nome": "Alimentador novo",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 7
+  },
+  {
+   "id": "OB-044",
+   "nome": "Alimentador novo",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 10
+  },
+  {
+   "id": "OB-045",
+   "nome": "Religador automático",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 11
+  },
+  {
+   "id": "OB-046",
+   "nome": "Troca de postes",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 11
+  },
+  {
+   "id": "OB-047",
+   "nome": "Rede protegida",
+   "motivo": "subestação já tem obra com desligamento e falta orçamento",
+   "mes_mais_perto": 5
+  },
+  {
+   "id": "OB-051",
+   "nome": "Religador automático",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-053",
+   "nome": "Troca de condutor",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-056",
+   "nome": "Troca de condutor",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 3
+  },
+  {
+   "id": "OB-057",
+   "nome": "Alimentador novo",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-062",
+   "nome": "Rede protegida",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-064",
+   "nome": "Ligação de alimentadores",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 3
+  },
+  {
+   "id": "OB-066",
+   "nome": "Rede protegida",
+   "motivo": "depende de obra que não entrou a tempo e falta orçamento",
+   "mes_mais_perto": 11
+  },
+  {
+   "id": "OB-070",
+   "nome": "Troca de transformador",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-071",
+   "nome": "Troca de condutor",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-072",
+   "nome": "Alimentador novo",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 10
+  },
+  {
+   "id": "OB-077",
+   "nome": "Troca de postes",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-079",
+   "nome": "Religador automático",
+   "motivo": "depende de obra que não entrou a tempo e falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-080",
+   "nome": "Troca de postes",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-083",
+   "nome": "Alimentador novo",
+   "motivo": "a outra solução do mesmo problema entrou",
+   "mes_mais_perto": null
+  },
+  {
+   "id": "OB-084",
+   "nome": "Ligação de alimentadores",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-088",
+   "nome": "Alimentador novo",
+   "motivo": "falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-089",
+   "nome": "Troca de postes",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-090",
+   "nome": "Rede protegida",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 3
+  },
+  {
+   "id": "OB-093",
+   "nome": "Troca de transformador",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 5
+  },
+  {
+   "id": "OB-095",
+   "nome": "Troca de transformador",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-096",
+   "nome": "Rede protegida",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 4
+  },
+  {
+   "id": "OB-097",
+   "nome": "Alimentador novo",
+   "motivo": "subestação já tem obra com desligamento e falta equipe na regional e falta orçamento",
+   "mes_mais_perto": 9
+  },
+  {
+   "id": "OB-099",
+   "nome": "Rede protegida",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-101",
+   "nome": "Troca de condutor",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 3
+  },
+  {
+   "id": "OB-103",
+   "nome": "Subestação nova",
+   "motivo": "a outra solução do mesmo problema entrou",
+   "mes_mais_perto": null
+  },
+  {
+   "id": "OB-104",
+   "nome": "Ligação de alimentadores",
+   "motivo": "depende de obra que não entrou a tempo e falta orçamento",
+   "mes_mais_perto": 3
+  },
+  {
+   "id": "OB-108",
+   "nome": "Rede protegida",
+   "motivo": "depende de obra que não entrou a tempo e falta orçamento",
+   "mes_mais_perto": 11
+  },
+  {
+   "id": "OB-110",
+   "nome": "Religador automático",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  },
+  {
+   "id": "OB-114",
+   "nome": "Troca de transformador",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 5
+  },
+  {
+   "id": "OB-118",
+   "nome": "Ligação de alimentadores",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 11
+  },
+  {
+   "id": "OB-119",
+   "nome": "Troca de transformador",
+   "motivo": "falta orçamento",
+   "mes_mais_perto": 1
+  }
+ ],
+ "gasto_por_mes": [
+  2296.7,
+  2637.0,
+  2954.0,
+  3276.3,
+  3471.5,
+  3626.0,
+  3615.5,
+  3626.8,
+  3635.7,
+  3623.8,
+  3447.5,
+  3295.2
+ ],
+ "orcamento": [
+  2315.0,
+  2645.0,
+  2976.0,
+  3307.0,
+  3472.0,
+  3638.0,
+  3638.0,
+  3638.0,
+  3638.0,
+  3638.0,
+  3472.0,
+  3307.0
+ ],
+ "segundos": 48.75
+}

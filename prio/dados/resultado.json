@@ -1,0 +1,932 @@
+{
+ "maquina": "Windows, 6 processos ao mesmo tempo",
+ "limite_exato_s": 60,
+ "nota": "Teste rodado uma vez em 30/12/2026 com o código do commit 83d7903. Valores com uma casa decimal.",
+ "regras": {
+  "meses": 12,
+  "horizonte_valor": 24,
+  "partida_relaxada": true,
+  "genetico": {
+   "populacao": 16,
+   "geracoes": 40,
+   "filhos": 4,
+   "busca_inicial": 3000,
+   "busca_passos": 8000,
+   "calor": 0.001,
+   "parada": 10,
+   "cruzamento": "exato",
+   "livres": 30,
+   "segundos_filho": 1.0,
+   "segundos": 60
+  },
+  "exato": {
+   "segundos": 60
+  }
+ },
+ "teste": {
+  "carteiras": 30,
+  "ganho_sobre_planilha": {
+   "media": 0.13224990649190202,
+   "ic": [
+    0.11763880892465858,
+    0.14762101710825004
+   ],
+   "menor": 0.07317633188871997,
+   "maior": 0.2270302674934035
+  },
+  "ganho_sobre_pontuacao": {
+   "media": 0.2391884997849407,
+   "ic": [
+    0.2071382520191018,
+    0.2771528693941036
+   ],
+   "menor": 0.11225017409107774,
+   "maior": 0.6063203838572995
+  },
+  "distancia_genetico": {
+   "media": 0.00839211957527097,
+   "ic": [
+    0.006601765614200027,
+    0.010509796876104375
+   ],
+   "menor": 0.003293266666553829,
+   "maior": 0.02826817148519456
+  },
+  "distancia_planilha": {
+   "media": 0.12302764324297658,
+   "ic": [
+    0.11141054593043728,
+    0.13509128529487172
+   ],
+   "menor": 0.07295931774427711,
+   "maior": 0.19303449383906168
+  },
+  "distancia_exato": {
+   "media": 0.00760591439639496,
+   "ic": [
+    0.006636720447053095,
+    0.008735218998255478
+   ],
+   "menor": 0.004355338198022474,
+   "maior": 0.017191136605023694
+  },
+  "genetico_menos_exato": {
+   "media": -0.0007862051788760106,
+   "ic": [
+    -0.003026491946200415,
+    0.0011705556987401725
+   ],
+   "menor": -0.021322715085101397,
+   "maior": 0.007581081984451298
+  },
+  "exato_sem_plano": 0,
+  "exato_provado": 0,
+  "exato_melhor": 13,
+  "segundos_genetico": 60.14,
+  "segundos_exato": 60.02,
+  "violacoes_genetico": 0,
+  "prazos_perdidos_genetico": 0,
+  "prazos_perdidos_planilha": 3,
+  "carteiras_com_prazo_perdido_planilha": 3
+ },
+ "carteiras": [
+  {
+   "semente": 1001,
+   "n": 120,
+   "teto": 49130.0,
+   "genetico": 48856.5,
+   "genetico_s": 43.33,
+   "exato": 48607.6,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 43735.5,
+   "planilha_prazos": 1,
+   "pontuacao": 37220.1,
+   "pontuacao_prazos": 1,
+   "feitas": 69,
+   "feitas_planilha": 77,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [
+     [
+      "prazo",
+      "OB-022"
+     ]
+    ],
+    "pontuacao": [
+     [
+      "prazo",
+      "OB-022"
+     ]
+    ],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1002,
+   "n": 120,
+   "teto": 59059.9,
+   "genetico": 58865.4,
+   "genetico_s": 61.18,
+   "exato": 58738.5,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 51620.9,
+   "planilha_prazos": 0,
+   "pontuacao": 44080.6,
+   "pontuacao_prazos": 0,
+   "feitas": 75,
+   "feitas_planilha": 82,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1003,
+   "n": 120,
+   "teto": 42285.0,
+   "genetico": 42141.9,
+   "genetico_s": 60.28,
+   "exato": 42083.1,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 38933.4,
+   "planilha_prazos": 0,
+   "pontuacao": 35306.8,
+   "pontuacao_prazos": 0,
+   "feitas": 69,
+   "feitas_planilha": 76,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1004,
+   "n": 120,
+   "teto": 49954.0,
+   "genetico": 49716.6,
+   "genetico_s": 60.83,
+   "exato": 49520.6,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 45166.6,
+   "planilha_prazos": 0,
+   "pontuacao": 43171.2,
+   "pontuacao_prazos": 0,
+   "feitas": 62,
+   "feitas_planilha": 79,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1005,
+   "n": 120,
+   "teto": 51523.6,
+   "genetico": 51266.4,
+   "genetico_s": 56.69,
+   "exato": 51125.8,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 44891.9,
+   "planilha_prazos": 0,
+   "pontuacao": 41107.7,
+   "pontuacao_prazos": 0,
+   "feitas": 76,
+   "feitas_planilha": 71,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1006,
+   "n": 120,
+   "teto": 55348.3,
+   "genetico": 55057.3,
+   "genetico_s": 37.33,
+   "exato": 54637.7,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 45918.7,
+   "planilha_prazos": 0,
+   "pontuacao": 45650.1,
+   "pontuacao_prazos": 0,
+   "feitas": 61,
+   "feitas_planilha": 75,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1007,
+   "n": 120,
+   "teto": 48593.9,
+   "genetico": 47940.1,
+   "genetico_s": 60.07,
+   "exato": 48059.5,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 43171.2,
+   "planilha_prazos": 0,
+   "pontuacao": 41119.7,
+   "pontuacao_prazos": 0,
+   "feitas": 67,
+   "feitas_planilha": 72,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1008,
+   "n": 120,
+   "teto": 48911.9,
+   "genetico": 48609.2,
+   "genetico_s": 60.57,
+   "exato": 48660.6,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 45294.7,
+   "planilha_prazos": 0,
+   "pontuacao": 40170.7,
+   "pontuacao_prazos": 0,
+   "feitas": 67,
+   "feitas_planilha": 68,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1009,
+   "n": 120,
+   "teto": 44442.3,
+   "genetico": 44089.8,
+   "genetico_s": 61.51,
+   "exato": 44173.6,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 37173.4,
+   "planilha_prazos": 0,
+   "pontuacao": 27447.7,
+   "pontuacao_prazos": 0,
+   "feitas": 69,
+   "feitas_planilha": 74,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1010,
+   "n": 120,
+   "teto": 51568.9,
+   "genetico": 51262.3,
+   "genetico_s": 51.38,
+   "exato": 51344.3,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 43300.1,
+   "planilha_prazos": 1,
+   "pontuacao": 36938.5,
+   "pontuacao_prazos": 1,
+   "feitas": 70,
+   "feitas_planilha": 75,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [
+     [
+      "prazo",
+      "OB-001"
+     ]
+    ],
+    "pontuacao": [
+     [
+      "prazo",
+      "OB-001"
+     ]
+    ],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1011,
+   "n": 120,
+   "teto": 47855.1,
+   "genetico": 47392.3,
+   "genetico_s": 60.15,
+   "exato": 47357.4,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 43393.2,
+   "planilha_prazos": 0,
+   "pontuacao": 41602.5,
+   "pontuacao_prazos": 0,
+   "feitas": 70,
+   "feitas_planilha": 78,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1012,
+   "n": 120,
+   "teto": 49937.0,
+   "genetico": 49614.6,
+   "genetico_s": 61.08,
+   "exato": 49479.0,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 45901.3,
+   "planilha_prazos": 0,
+   "pontuacao": 40328.9,
+   "pontuacao_prazos": 0,
+   "feitas": 65,
+   "feitas_planilha": 67,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1013,
+   "n": 120,
+   "teto": 57526.9,
+   "genetico": 57191.3,
+   "genetico_s": 60.33,
+   "exato": 57100.7,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 52739.7,
+   "planilha_prazos": 0,
+   "pontuacao": 49576.8,
+   "pontuacao_prazos": 0,
+   "feitas": 65,
+   "feitas_planilha": 72,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1014,
+   "n": 120,
+   "teto": 52043.4,
+   "genetico": 51651.1,
+   "genetico_s": 31.28,
+   "exato": 51705.6,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 43696.6,
+   "planilha_prazos": 0,
+   "pontuacao": 42347.1,
+   "pontuacao_prazos": 0,
+   "feitas": 72,
+   "feitas_planilha": 84,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1015,
+   "n": 120,
+   "teto": 54899.2,
+   "genetico": 53347.3,
+   "genetico_s": 61.35,
+   "exato": 54517.9,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 48417.2,
+   "planilha_prazos": 0,
+   "pontuacao": 47963.4,
+   "pontuacao_prazos": 0,
+   "feitas": 69,
+   "feitas_planilha": 77,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1016,
+   "n": 120,
+   "teto": 56639.1,
+   "genetico": 56082.4,
+   "genetico_s": 55.06,
+   "exato": 56284.4,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 45705.8,
+   "planilha_prazos": 0,
+   "pontuacao": 45928.1,
+   "pontuacao_prazos": 1,
+   "feitas": 70,
+   "feitas_planilha": 74,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [
+     [
+      "prazo",
+      "OB-093"
+     ]
+    ],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1017,
+   "n": 120,
+   "teto": 50229.9,
+   "genetico": 49798.0,
+   "genetico_s": 34.0,
+   "exato": 49797.5,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 43010.4,
+   "planilha_prazos": 0,
+   "pontuacao": 42949.9,
+   "pontuacao_prazos": 0,
+   "feitas": 63,
+   "feitas_planilha": 70,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1018,
+   "n": 120,
+   "teto": 45139.1,
+   "genetico": 44858.8,
+   "genetico_s": 48.37,
+   "exato": 44875.4,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 39486.7,
+   "planilha_prazos": 0,
+   "pontuacao": 36559.4,
+   "pontuacao_prazos": 0,
+   "feitas": 77,
+   "feitas_planilha": 81,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1019,
+   "n": 120,
+   "teto": 57893.4,
+   "genetico": 57440.1,
+   "genetico_s": 60.13,
+   "exato": 57546.1,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 50619.9,
+   "planilha_prazos": 0,
+   "pontuacao": 46653.3,
+   "pontuacao_prazos": 0,
+   "feitas": 75,
+   "feitas_planilha": 79,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1020,
+   "n": 120,
+   "teto": 52308.2,
+   "genetico": 52035.5,
+   "genetico_s": 52.3,
+   "exato": 52047.2,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 47307.3,
+   "planilha_prazos": 0,
+   "pontuacao": 45238.8,
+   "pontuacao_prazos": 0,
+   "feitas": 66,
+   "feitas_planilha": 67,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1021,
+   "n": 120,
+   "teto": 55162.2,
+   "genetico": 54969.1,
+   "genetico_s": 62.24,
+   "exato": 54814.0,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 49117.7,
+   "planilha_prazos": 0,
+   "pontuacao": 45979.1,
+   "pontuacao_prazos": 0,
+   "feitas": 71,
+   "feitas_planilha": 79,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1022,
+   "n": 120,
+   "teto": 53838.4,
+   "genetico": 53436.2,
+   "genetico_s": 60.52,
+   "exato": 53151.4,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 48283.4,
+   "planilha_prazos": 0,
+   "pontuacao": 37024.5,
+   "pontuacao_prazos": 0,
+   "feitas": 72,
+   "feitas_planilha": 72,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1023,
+   "n": 120,
+   "teto": 52628.4,
+   "genetico": 52422.3,
+   "genetico_s": 39.22,
+   "exato": 52335.3,
+   "provado": false,
+   "exato_s": 60.04,
+   "planilha": 47133.2,
+   "planilha_prazos": 0,
+   "pontuacao": 41060.3,
+   "pontuacao_prazos": 0,
+   "feitas": 70,
+   "feitas_planilha": 82,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1024,
+   "n": 120,
+   "teto": 49113.2,
+   "genetico": 48438.2,
+   "genetico_s": 52.4,
+   "exato": 48891.9,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 41206.6,
+   "planilha_prazos": 0,
+   "pontuacao": 39784.7,
+   "pontuacao_prazos": 0,
+   "feitas": 70,
+   "feitas_planilha": 82,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1025,
+   "n": 120,
+   "teto": 52160.6,
+   "genetico": 51600.1,
+   "genetico_s": 60.45,
+   "exato": 51263.9,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 45167.5,
+   "planilha_prazos": 0,
+   "pontuacao": 43396.6,
+   "pontuacao_prazos": 0,
+   "feitas": 66,
+   "feitas_planilha": 73,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1026,
+   "n": 120,
+   "teto": 41279.5,
+   "genetico": 41029.3,
+   "genetico_s": 58.18,
+   "exato": 41017.0,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 36997.4,
+   "planilha_prazos": 0,
+   "pontuacao": 32703.5,
+   "pontuacao_prazos": 0,
+   "feitas": 71,
+   "feitas_planilha": 72,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1027,
+   "n": 120,
+   "teto": 69055.6,
+   "genetico": 67429.2,
+   "genetico_s": 60.74,
+   "exato": 68442.9,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 57145.0,
+   "planilha_prazos": 0,
+   "pontuacao": 52653.1,
+   "pontuacao_prazos": 0,
+   "feitas": 67,
+   "feitas_planilha": 76,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1028,
+   "n": 120,
+   "teto": 72274.1,
+   "genetico": 71221.0,
+   "genetico_s": 47.36,
+   "exato": 71890.3,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 59910.2,
+   "planilha_prazos": 0,
+   "pontuacao": 59172.6,
+   "pontuacao_prazos": 0,
+   "feitas": 70,
+   "feitas_planilha": 77,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1029,
+   "n": 120,
+   "teto": 53657.3,
+   "genetico": 53447.1,
+   "genetico_s": 61.23,
+   "exato": 53417.7,
+   "provado": false,
+   "exato_s": 60.02,
+   "planilha": 49742.5,
+   "planilha_prazos": 1,
+   "pontuacao": 43882.3,
+   "pontuacao_prazos": 1,
+   "feitas": 75,
+   "feitas_planilha": 76,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [
+     [
+      "prazo",
+      "OB-083"
+     ]
+    ],
+    "pontuacao": [
+     [
+      "prazo",
+      "OB-083"
+     ]
+    ],
+    "exato": []
+   }
+  },
+  {
+   "semente": 1030,
+   "n": 120,
+   "teto": 56219.6,
+   "genetico": 55765.8,
+   "genetico_s": 62.45,
+   "exato": 55764.7,
+   "provado": false,
+   "exato_s": 60.01,
+   "planilha": 49471.7,
+   "planilha_prazos": 0,
+   "pontuacao": 45104.3,
+   "pontuacao_prazos": 0,
+   "feitas": 62,
+   "feitas_planilha": 68,
+   "genetico_prazos": 0,
+   "violacoes": {
+    "genetico": [],
+    "planilha": [],
+    "pontuacao": [],
+    "exato": []
+   }
+  }
+ ],
+ "estabilidade": {
+  "valores": [
+   48829.9,
+   48861.0,
+   48791.8,
+   48607.4,
+   48833.6,
+   48821.3,
+   48842.3,
+   48884.7,
+   48798.1,
+   48799.6
+  ],
+  "amplitude": 0.00568156556327909
+ },
+ "escala": {
+  "60": {
+   "carteiras": 5,
+   "ganho_sobre_planilha": {
+    "media": 0.1338544,
+    "ic": [
+     0.0983859,
+     0.1769889
+    ]
+   },
+   "distancia_genetico": {
+    "media": 0.0066563
+   },
+   "distancia_planilha": {
+    "media": 0.12252
+   },
+   "distancia_exato": {
+    "media": 0.0066591
+   },
+   "genetico_menos_exato": {
+    "media": 2.8e-06,
+    "ic": [
+     -0.0014072,
+     0.0011354
+    ]
+   },
+   "segundos_genetico": 61.25,
+   "segundos_exato": 60.02,
+   "exato_melhor": 1,
+   "exato_provado": 1,
+   "violacoes_genetico": 0,
+   "prazos_perdidos_genetico": 0
+  },
+  "300": {
+   "carteiras": 5,
+   "ganho_sobre_planilha": {
+    "media": 0.1189006,
+    "ic": [
+     0.1072107,
+     0.1308409
+    ]
+   },
+   "distancia_genetico": {
+    "media": 0.0023851
+   },
+   "distancia_planilha": {
+    "media": 0.1082616
+   },
+   "distancia_exato": {
+    "media": 0.002391
+   },
+   "genetico_menos_exato": {
+    "media": 5.9e-06,
+    "ic": [
+     -0.000723,
+     0.0008348
+    ]
+   },
+   "segundos_genetico": 47.85,
+   "segundos_exato": 60.03,
+   "exato_melhor": 3,
+   "exato_provado": 0,
+   "violacoes_genetico": 0,
+   "prazos_perdidos_genetico": 0
+  },
+  "600": {
+   "carteiras": 5,
+   "ganho_sobre_planilha": {
+    "media": 0.1069227,
+    "ic": [
+     0.0757617,
+     0.1342665
+    ]
+   },
+   "distancia_genetico": {
+    "media": 0.0012529
+   },
+   "distancia_planilha": {
+    "media": 0.0968338
+   },
+   "distancia_exato": {
+    "media": 0.0017713
+   },
+   "genetico_menos_exato": {
+    "media": 0.0005184,
+    "ic": [
+     -0.0003421,
+     0.0015141
+    ]
+   },
+   "segundos_genetico": 60.05,
+   "segundos_exato": 60.05,
+   "exato_melhor": 1,
+   "exato_provado": 0,
+   "violacoes_genetico": 0,
+   "prazos_perdidos_genetico": 0
+  }
+ }
+}

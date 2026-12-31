@@ -17,15 +17,16 @@ def principal(refazer=True):
     T = R["teste"]
     n1 = lambda x, c=1: f"{x * 100:.{c}f}%".replace(".", ",")
     k = T["exato_melhor"]
-    leitura = (f"PRIO e programação inteira sozinha tiveram o mesmo limite de {R['limite_exato_s']} segundos por carteira. A distância média até o teto foi de {n1(T['distancia_genetico']['media'], 2)} "
-               f"para o PRIO e de {n1(T['distancia_exato']['media'], 2)} para a programação inteira, que achou o melhor plano em {k} das {T['carteiras']} carteiras. "
-               f"O PRIO usa programação inteira por dentro, em pedaços pequenos. "
+    dif = T["genetico_menos_exato"]
+    empate = dif["ic"][0] <= 0 <= dif["ic"][1]
+    leitura = (f"PRIO e programação inteira sozinha tiveram o mesmo limite de {R['limite_exato_s']} segundos por carteira e {'empataram' if empate else 'não empataram'}: em média, o PRIO ficou a {n1(T['distancia_genetico']['media'], 2)} do teto e ela a {n1(T['distancia_exato']['media'], 2)}. "
+               f"Ela achou o melhor plano em {k} das {T['carteiras']} carteiras. O PRIO usa programação inteira por dentro, em pedaços pequenos. "
                f"A planilha perdeu algum prazo legal em {T['carteiras_com_prazo_perdido_planilha']} carteiras e o PRIO em {'nenhuma' if T['prazos_perdidos_genetico'] == 0 else T['prazos_perdidos_genetico']}.")
     esc = [dict(n=int(n), ganho=e["ganho_sobre_planilha"]["media"], g=e["distancia_genetico"]["media"], e=e["distancia_exato"]["media"] if e["distancia_exato"] else None, s=e["segundos_genetico"])
            for n, e in sorted([*R["escala"].items(), ("120", T)], key=lambda x: int(x[0]))]
     leitura_escala = f"Cinco carteiras de cada tamanho, e {T['carteiras']} na de 120. Tempos medidos com {R['maquina'].split(', ')[1]}."
     lim = [f"Na mesma carteira, dez rodadas com sorteios diferentes variam até {n1(R['estabilidade']['amplitude'], 2)} entre si.",
-           "Quando as regras cabem em equações, como aqui, a programação inteira é uma alternativa séria. O PRIO compensa quando a carteira cresce ou quando uma regra não vira equação."]
+           "Com estas oito regras, a programação inteira sozinha empata com o PRIO em todos os tamanhos testados e é mais simples de manter. O algoritmo genético se justifica quando alguma regra não vira equação, caso que este teste não mediu."]
     d = dict(carteira=carteira.gerar(1001), servidor=dict(valor=P["prejuizo_evitado"], distancia=P["distancia_do_teto"]), teste=T, limite=R["limite_exato_s"],
              carteiras=[dict(p=r["planilha"] / r["teto"], g=r["genetico"] / r["teto"], e=r["exato"] / r["teto"] if r["exato"] else None) for r in R["carteiras"]],
              escala=esc, leitura=leitura, leitura_escala=leitura_escala, limites=lim,
