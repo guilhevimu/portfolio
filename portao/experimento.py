@@ -73,6 +73,10 @@ def tau():
         D = np.concatenate([S.sorteios(M[:, i], M[:, j], max(1, 4000 // len(J)), MAX, r) for i, j in J])
         d, c = S.sequencial(D, MARGEM, PASSO, MAX)
         l["portao"] = dict(barra=float((d == -1).mean()), libera=float((d == 1).mean()), nota_da_simulacao="casos sorteados com reposição das mesmas tarefas")
+        # acrescentado depois do teste: sem ressortear, só com as tarefas que existem
+        m = max(50, (n // 50) * 50)
+        d = np.concatenate([S.sequencial(np.array([(M[:, j] - M[:, i])[r.permutation(n)] for _ in range(50)]), MARGEM, 50, m)[0] for i, j in J])
+        l["portao_sem_ressortear"] = dict(casos=m, barra=float((d == -1).mean()), libera=float((d == 1).mean()), falta=float((d == 0).mean()))
         s[nome] = l
     return s
 

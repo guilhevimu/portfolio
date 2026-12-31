@@ -39,3 +39,9 @@ O portão serve se deixar passar no máximo 5% das pioras (limite superior do in
 ## Limites conhecidos antes do teste
 
 As tarefas são de programação e atendimento em inglês. O sorteio com reposição trata as 500 tarefas como o mundo inteiro. Nota dada por outro LLM tem erro próprio, que não está medido aqui. O portão mede o que os casos cobrem e mais nada.
+
+## Registro de mudanças
+
+30/12/2026, depois do teste:
+
+- A medida 4, no tau-bench, tinha um defeito de desenho para o portão. Ressortear com reposição as mesmas 50 ou 115 tarefas trata a sorte de uma rodada como se fosse diferença verdadeira, e o portão "barrava" uma versão idêntica em 16% a 35% das vezes. O número continua em `resultado.json`. A medida correta, sem ressortear, foi acrescentada e está marcada como posterior ao teste. A lição vale para quem usa a ferramenta: repetir os mesmos casos não cria informação nova. As outras duas regras não usam ressorteio e não mudaram.

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portão: a versão nova do seu LLM pode ir ao ar?</title>
+<meta name="description" content="Portão estatístico para liberar ou barrar versões de aplicações com LLM, testado em resultados reais de 178 sistemas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--t:#06231f;--a:#00c2a8;--c:#ff5a4d;--p:#e2f6f2;--s:#44605b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--t);font:17px/1.52 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2{font-weight:800;line-height:.99;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(40px,6.2vw,92px)}h2{font-size:clamp(33px,4.5vw,62px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit;text-underline-offset:4px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--t);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.f{padding:clamp(48px,7vw,104px) max(4vw,16px)}.i{max-width:1320px;margin:auto}.l{font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin-top:16px;max-width:37em}.n{font-size:14.5px;line-height:1.5;color:var(--s);max-width:78ch;margin-top:16px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--t);color:#fff;border:0;font-weight:700;text-decoration:none}.bt.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:22px}nav a{min-height:44px;display:flex;align-items:center;font-weight:600}nav a:first-child{margin-right:auto}
+.h{background:var(--a);--s:#073b34;padding-top:12px}.g{display:grid;grid-template-columns:7fr 5fr;gap:18px 60px;align-items:end}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:26px 40px;margin-top:38px;align-items:start}
+.es{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:14px}.es label{display:grid;gap:4px;font-weight:600;font-size:15px}.es select{min-height:50px;background:#fff;border:0;padding:0 12px;width:100%;color:var(--t)}
+#gr{display:block;width:100%;background:var(--t)}.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin-top:10px}.leg i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+.vd{background:var(--t);color:#fff;padding:22px 24px 24px;--s:#b5d6cf}.vd b{display:block;font-size:clamp(40px,4.2vw,62px);font-weight:800;line-height:1;letter-spacing:-.04em;min-height:1em}.vd p{margin-top:8px;line-height:1.4}.vd svg{display:block;width:100%;height:auto;margin-top:16px}.vd .z{border-top:1px solid #ffffff38;margin-top:16px;padding-top:14px;color:var(--s)}
+.ga{background:var(--t);color:#fff;--s:#b5d6cf}.ns{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px;margin-top:38px}.ns b{display:block;font-size:clamp(46px,6.4vw,96px);font-weight:800;line-height:.95;letter-spacing:-.05em;color:var(--a)}.ns div:first-child b{color:var(--c)}.ns span{display:block;margin-top:10px;line-height:1.35;max-width:19em}
+.ca{background:var(--a);color:var(--t);--s:#073b34;padding:clamp(20px,3vw,36px)}.ca label{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:600;margin-bottom:12px}.ca input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--t)}.ca>b{display:block;font-size:clamp(42px,5.4vw,78px);font-weight:800;line-height:1;letter-spacing:-.045em;margin-top:14px}
+#cu svg{display:block;width:100%;height:auto;margin-top:26px}svg text{font-family:"Schibsted Grotesk",sans-serif}
+.pa{background:var(--p)}.dois{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:28px}textarea{width:100%;min-height:210px;border:2px solid var(--t);background:#fff;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical}.dois label{display:grid;gap:6px;font-weight:600}
+#rs{margin-top:22px;background:#fff;padding:22px;border-left:10px solid var(--t);min-height:92px}#rs b{font-size:30px;line-height:1.1;letter-spacing:-.02em}
+pre{margin:0;background:var(--t);color:#e4f4f1;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}pre i{color:#7fe3d4;font-style:normal}
+.lm{display:grid;grid-template-columns:1fr 1fr;gap:12px 64px;margin-top:26px}.lm li{margin:0 0 12px 20px}
+footer{background:var(--a)}
+@media(max-width:1000px){.g,.dm,.dois,.lm{grid-template-columns:minmax(0,1fr)}.dm{margin-top:26px}}
+@media(max-width:620px){.ns{grid-template-columns:1fr}.es{grid-template-columns:1fr}.bt{width:100%}nav a:first-child{width:100%}}
+</style>
+</head>
+<body>
+<header class="f h"><div class="i">
+<nav aria-label="Principal"><a href="../index.html">Guilherme Vieira Muniz</a><a href="#ganho">Ganho</a><a href="#prova">Prova</a><a href="#seu">Testar o seu</a><a href="https://github.com/guilhevimu/portfolio/tree/main/portao">Código</a></nav>
+<div class="g"><h1>A versão nova do seu LLM pode ir ao ar?</h1><p class="l" style="margin:0">Dez casos de teste não respondem. O Portão compara a versão nova com a atual, caso a caso, e só abre quando separa piora de sorte.</p></div>
+<div class="dm"><div><div class="es"><label for="sa">No ar hoje<select id="sa"></select></label><label for="sb">Candidata<select id="sb"></select></label><button class="bt" id="ro">Rodar</button></div><canvas id="gr" role="img" aria-label="Quinhentas tarefas reais, reveladas aos poucos, coloridas pelo que mudou entre as duas versões"></canvas>
+<div class="leg"><span><i style="background:#ff5a4d"></i>Passava e deixou de passar</span><span><i style="background:#fff"></i>Não passava e passou</span><span><i style="background:#0d5a4f"></i>Igual nas duas</span></div></div>
+<div class="vd"><b id="vb" aria-live="polite"></b><p id="vp"></p><svg id="vg" viewBox="0 0 340 170" role="img" aria-label="Diferença entre as versões e sua faixa de incerteza"></svg><p class="z" id="vz"></p></div></div>
+<p class="n">Resultados reais do SWE-bench Verified, com o mesmo agente e modelos diferentes. Cada quadrado é uma tarefa. A ordem é sorteada a cada rodada.</p>
+</div></header>
+
+<section class="f ga" id="ganho"><div class="i"><h2>Olhar a nota de dez casos é quase cara ou coroa</h2><div class="ns" id="ns"></div>
+<div class="g" style="margin-top:56px;align-items:start"><div><h3>Quanto custa avaliar demais?</h3><p class="l">Quem planeja mil casos e roda todos paga pela certeza que já tinha antes. O Portão para quando a resposta aparece.</p><p class="n" id="cn"></p></div>
+<div class="ca"><label for="k1">Custo de um caso <output id="o1"></output><input id="k1" type="range" min="0" max="100" value="60"></label><label for="k2">Versões avaliadas por mês <output id="o2"></output><input id="k2" type="range" min="1" max="60" value="12"></label><b id="r1"></b><p id="r2"></p></div></div></div></section>
+
+<section class="f" id="prova"><div class="i"><h2>Quantas pioras cada regra deixa passar</h2><p class="l" id="pt"></p><div id="cu"></div><p class="n" id="pn"></p></div></section>
+
+<section class="f pa" id="seu"><div class="i"><h2>Teste com os seus resultados</h2><p class="l">Cole um caso por linha, com a nota de 0 a 1. A conta roda aqui, sem enviar nada.</p>
+<div class="dois"><label for="ta">Versão no ar<textarea id="ta" spellcheck="false"></textarea></label><label for="tb">Candidata<textarea id="tb" spellcheck="false"></textarea></label></div>
+<div class="bs"><button class="bt" id="ju">Decidir</button><button class="bt o" id="ex">Preencher com um exemplo</button></div><div id="rs" aria-live="polite"><p>Formato: <code>nome-do-caso, 1</code>. Um caso crítico leva um asterisco no fim: <code>nao-revelar-senha, 1, *</code></p></div></div></section>
+
+<section class="f"><div class="i"><h2>No seu projeto, em uma etapa</h2><p class="l">O Portão é um arquivo só, sem dependência e sem chave de API. Barra a publicação quando precisa barrar.</p>
+<div class="dois"><pre><i># no terminal: 0 libera, 1 barra, 2 pede mais casos</i>
+python portao.py atual.jsonl nova.jsonl --margem 0.05
+
+<span id="sd"></span></pre><pre><i># no GitHub Actions</i>
+- uses: guilhevimu/portfolio/portao@main
+  with:
+    atual: avaliacao/atual.jsonl
+    candidata: avaliacao/nova.jsonl
+    margem: "0.05"</pre></div></div></section>
+
+<section class="f pa"><div class="i"><h2>O que ele não garante</h2><ul class="lm" id="lm"></ul><div class="bs"><a class="bt" href="https://github.com/guilhevimu/portfolio/tree/main/portao">Abrir o código</a><a class="bt o" href="https://github.com/guilhevimu/portfolio/blob/main/portao/PROTOCOLO.md">Ler o protocolo</a></div><p class="n">Dados: <a href="https://github.com/SWE-bench/experiments">SWE-bench Experiments</a> e <a href="https://github.com/sierra-research/tau-bench">tau-bench</a>, da Sierra. Este projeto não tem ligação com eles nem com os fabricantes dos modelos.</p></div></section>
+<footer class="f"><div class="i"><h2>Mais projetos</h2><div class="bs"><a class="bt" href="../index.html">Voltar ao portfólio</a><a class="bt o" href="https://github.com/guilhevimu">github.com/guilhevimu</a></div></div></footer>
+<script>/*PORTAO*/
+/* O mesmo portão de portao.py, para o navegador. */
+(function (raiz) {
+  "use strict";
+  const PADRAO = { margem: 0.05, alfa: 0.05, passo: 50, maximo: 1000, forma: 0.25 }, guarda = {};
+  function erfc(x) { // Numerical Recipes, erro relativo abaixo de 1,2e-7
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  const phi = x => 0.5 * erfc(-x / Math.SQRT2);
+  function limites(k, forma, alfa) {
+    const ch = [k, forma, alfa].join(); if (guarda[ch]) return guarda[ch];
+    const pts = 161;
+    function cruza(c) {
+      let total = 0, g = [0], d = [1];
+      for (let i = 0; i < k; i++) {
+        const b = c * Math.pow((i + 1) / k, forma - 0.5) * Math.sqrt(i + 1); let q = 0;
+        for (let j = 0; j < g.length; j++) q += d[j] * (1 - phi(b - g[j])); total += q;
+        const a = -6 * Math.sqrt(k), h = (b - a) / (pts - 1), ng = new Float64Array(pts), nd = new Float64Array(pts);
+        for (let j = 0; j < pts; j++) { const x = a + h * j; let s = 0; for (let m = 0; m < g.length; m++) { const u = x - g[m]; if (Math.abs(u) < 8) s += d[m] * Math.exp(-0.5 * u * u); } ng[j] = x; nd[j] = s / Math.sqrt(2 * Math.PI) * (j === 0 || j === pts - 1 ? h / 2 : h); }
+        g = ng; d = nd;
+      }
+      return total;
+    }
+    let a = 1, b = 6; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (cruza(m) > alfa) a = m; else b = m; }
+    return guarda[ch] = Array.from({ length: k }, (_, i) => b * Math.pow((i + 1) / k, forma - 0.5));
+  }
+  function decidir(dif, cfg) {
+    const c = { ...PADRAO, ...cfg }, k = Math.floor(c.maximo / c.passo), z = limites(k, c.forma, c.alfa), trilha = []; let s = 0, s2 = 0;
+    const N = Math.min(dif.length, k * c.passo);
+    for (let i = 1; i <= N; i++) {
+      const d = dif[i - 1]; s += d; s2 += d * d;
+      if (i % c.passo) continue;
+      const m = s / (i + 2), ep = Math.sqrt(Math.max((s2 + 1) / (i + 2) - m * m, 1e-12) / (i + 2)), q = z[i / c.passo - 1];
+      trilha.push({ n: i, dif: m, baixo: m - q * ep, alto: m + q * ep });
+      if (m - q * ep > -c.margem) return { decisao: "liberar", n: i, trilha };
+      if (m + q * ep < 0) return { decisao: "barrar", n: i, trilha };
+    }
+    return { decisao: "faltam casos", n: N, trilha };
+  }
+  const api = { limites, decidir, PADRAO };
+  if (typeof module !== "undefined") module.exports = api; else raiz.PORTAO = api;
+})(typeof self !== "undefined" ? self : this);
+</script>
+<script id="dados" type="application/json">{"sistemas":[["Claude Haiku 4.5","8d4dd0ebcefe5734effb17fffcf6727eff571b9dfbdd65dff597a55ced736dff2adfbe2d78bef76303369fffeffb7ad9b63abb95d3fafc49d6f347e613fff"],["Claude Opus 4.5","cfcdd0ebefdedfb9bffb37fffcf7f3fefdd31bdffbdd7dfff5b7e7fced777fff6edfbaed7f7ff7731236bffffffffefdb63bfbf7d7fdfc4dd6f36de7b3fbf"],["Claude Opus 4.6","8d6dd2cbefdedfbdafef17fffcd6f3de7fd71bbfffdd7dfff717bffced777dff2edfbeec7ebfff6306b6bf7ff7ffffddb63aff77d77dfcdfd6fb67e7b1fff"],["Claude Sonnet 4.5","8dddd0ebcfded7b5affb17fffcf772fefdd39bbdfbdd6dfffd9ff7fced727cff2adfbead7f3ff7630a369ffffffb7eddb43abbd6d7f9fc4fd6f34fe613dbf"],["DeepSeek 3.2","8dcdd0cbcffec735affb17fffcf673feffd71af9fbfd7ddfdf97af7cfdf37fff2edbba2d6e3ff7620a36977ffefbfef9963afbd4d7fafc6dd2f32fe693fbd"],["GLM-5","07c4d0cbeffe5fb5affb1ffffcff7bfeffd51bfdfbdd7cffef9fb7f8edf37fff6edfbeed7ffff7630236b57feffbfadfb63afbd7d3d9fc0df2f72fa6b3fbd"],["GPT-5 mini","844950cbcfde5535befb97ebc8c36afeff0318b9eb1f6cdfc197a5fced7174bc289bbe257e9af6430306997ffffb2a9da419bf93c588dcc3d271256613d9d"],["GPT-5.2","8dcdd0cbe7fedfb5fffb1ffbfcf773feffd71bbdfb5d7dffdd9fe7fcfdf77eff2edfbaac7e3ffe630a77bffefefbfadb963afbf7d7877c8df2f32fe6b3fbe"],["GPT-5.2 Codex","8dcdd0cbcfdecfb5ffda1ffffcf77bfeffd71bbdfbfe7dfff59faffcfdf77eff2edebaa47fbff6e30b36bf7ffffbfadb863efbd5d3fefc8df6f30fe693dbf"],["Gemini 3 Flash","8d6dd0ebffdf5fb1fffb1fffdcf77bfeffd71bfdfbdf7dffff85e7feed777fff2edfbeec7fbef7f31b36b77ffffbfaddb43efbd6d7fffcddf6f30fe693fbf"],["Gemini 3 Pro","cd6dd0ebe7cedfb2ffdb9feffcf7f3feff533afdfb5d6dfff997a7fcfd777bff6ed7beac74fff7e3033797ff7eff7addb633fb97d7d8eceffef30fe69001f"],["Kimi K2.5","8d4dd0cbeffe5f35aefb1ffffcf7f3feffd79a9fefdf6ddffd97a7fced777fffacd5bce57e3ff7630236993ffbfbfeddb63bbfd6d7f9ec4ddef36de613fbf"],["MiniMax 2.5","8dedd0ebcfde5f35afdb1ffffcf773fefdd71bdfffdf7dfffdb7f7fcfdf77fff6cdbbeedfe3ff7f3033e9c7fff7bf3dd963ffbf7d7f9fddffef32fe711fff"]],"par":[3,0],"r":{"sistemas":178,"tarefas":500,"faixas":{"piora":{"pares":1500,"pares_existentes":2234,"libera":{"valor":0.006526666666666668,"ic":[0.005322138723797734,0.007759777657218181]},"barra":{"valor":0.9912266666666666,"ic":[0.9893571274764641,0.9929116393033872]},"falta":{"valor":0.0022466666666666668,"ic":[0.001359259462074458,0.0033230076851732387]},"casos":{"valor":315.35766666666666,"ic":[303.6377826972791,325.7659763682579]}},"igual ou melhor":{"pares":1500,"pares_existentes":2672,"libera":{"valor":0.9921333333333333,"ic":[0.9901646373646923,0.9938008415096524]},"barra":{"valor":0.005966666666666666,"ic":[0.004895678560622906,0.007256143521706124]},"falta":{"valor":0.0019000000000000004,"ic":[0.0009667780744962515,0.0031376031376449567]},"casos":{"valor":299.148,"ic":[284.9253731151737,313.34620942887483]}},"piora pequena":{"pares":1500,"pares_existentes":2546,"libera":{"valor":0.48203999999999997,"ic":[0.4562124103195361,0.5096058241621255]},"barra":{"valor":0.48402666666666666,"ic":[0.4588861539591385,0.5090025147506662]},"falta":{"valor":0.03393333333333333,"ic":[0.021672241664236418,0.04897432158793287]},"casos":{"valor":534.4733333333334,"ic":[511.4436622073579,556.8463365860151]}}},"curva":[{"n":10,"piora":{"nota":{"valor":0.4406066666666667,"ic":[0.43384947112444583,0.4466165918922572]},"falha_nova":{"valor":0.24144666666666667,"ic":[0.22557958974358977,0.258538128342246]},"uma_olhada":{"valor":0.00778,"ic":[0.006342975463755314,0.009189432416126957]}},"igual ou melhor":{"nota":{"valor":0.7314733333333333,"ic":[0.7194980626576963,0.7419213484098673]},"falha_nova":{"valor":0.4665866666666666,"ic":[0.43319728204107044,0.49958824057786055]},"uma_olhada":{"valor":0.039553333333333336,"ic":[0.034798337935454206,0.044192739677255566]}},"piora pequena":{"nota":{"valor":0.5898866666666667,"ic":[0.581369643131142,0.5988079842824227]},"falha_nova":{"valor":0.35478000000000004,"ic":[0.32805695283745917,0.38505713317350776]},"uma_olhada":{"valor":0.01626,"ic":[0.013672479443779233,0.01911102233235221]}}},{"n":20,"piora":{"nota":{"valor":0.30868666666666666,"ic":[0.3015096799395534,0.31549628336591784]},"falha_nova":{"valor":0.06268666666666667,"ic":[0.054879180479814126,0.07197479602768032]},"uma_olhada":{"valor":0.029393333333333337,"ic":[0.027349667826967947,0.031196980970336487]}},"igual ou melhor":{"nota":{"valor":0.7076133333333334,"ic":[0.6967682837086082,0.7174711570072759]},"falha_nova":{"valor":0.23378000000000002,"ic":[0.20190965403060057,0.2654943954878532]},"uma_olhada":{"valor":0.18564,"ic":[0.17988932681157915,0.19104284758261747]}},"piora pequena":{"nota":{"valor":0.50448,"ic":[0.49771571647065027,0.5102967650726422]},"falha_nova":{"valor":0.13546666666666665,"ic":[0.11669701040557642,0.15638611854336248]},"uma_olhada":{"valor":0.07787999999999999,"ic":[0.07449767012039778,0.08111549924313857]}}},{"n":50,"piora":{"nota":{"valor":0.15050666666666665,"ic":[0.14245295949311237,0.15850117312588152]},"falha_nova":{"valor":0.0017666666666666668,"ic":[0.0012122183779581127,0.0023707245647349518]},"uma_olhada":{"valor":0.02546,"ic":[0.023602659950612805,0.027269407894736846]}},"igual ou melhor":{"nota":{"valor":0.7188866666666666,"ic":[0.708102000787176,0.7286206104266368]},"falha_nova":{"valor":0.04158666666666667,"ic":[0.030280142360951254,0.05378288803474286]},"uma_olhada":{"valor":0.3591133333333333,"ic":[0.3382499413644493,0.37847084579153806]}},"piora pequena":{"nota":{"valor":0.4008999999999999,"ic":[0.391650744007541,0.4098304859529233]},"falha_nova":{"valor":0.01124,"ic":[0.007917917903058113,0.015431804883238467]},"uma_olhada":{"valor":0.12220666666666667,"ic":[0.11505850153339803,0.1307007145226622]}}},{"n":100,"piora":{"nota":{"valor":0.06340666666666668,"ic":[0.05702421919908029,0.06929434760478292]},"falha_nova":{"valor":2.6666666666666667e-05,"ic":[0.0,8.663812033377247e-05]},"uma_olhada":{"valor":0.019673333333333334,"ic":[0.017878974325080076,0.021486665877608238]}},"igual ou melhor":{"nota":{"valor":0.7504799999999998,"ic":[0.7382523105599258,0.7622463672714967]},"falha_nova":{"valor":0.006626666666666668,"ic":[0.0028386512042794278,0.013294728907553972]},"uma_olhada":{"valor":0.5599933333333335,"ic":[0.5339243597588708,0.5863979252306363]}},"piora pequena":{"nota":{"valor":0.3218733333333334,"ic":[0.31032031857865905,0.332973509647053]},"falha_nova":{"valor":0.0007866666666666667,"ic":[0.00014918405608624184,0.0024407849144691242]},"uma_olhada":{"valor":0.16901333333333335,"ic":[0.15788742207160833,0.1824478975477659]}}},{"n":200,"piora":{"nota":{"valor":0.016193333333333334,"ic":[0.013508071841099553,0.018767858640939595]},"falha_nova":{"valor":0.0,"ic":[0.0,0.0]},"uma_olhada":{"valor":0.014213333333333333,"ic":[0.012571030023580301,0.016167199369737883]}},"igual ou melhor":{"nota":{"valor":0.7932933333333334,"ic":[0.777551875019812,0.8066462014878659]},"falha_nova":{"valor":0.002326666666666667,"ic":[0.00011049757173381007,0.0068848328566222345]},"uma_olhada":{"valor":0.7834266666666666,"ic":[0.757342331932773,0.8074656055460783]}},"piora pequena":{"nota":{"valor":0.24374666666666667,"ic":[0.23137151344666199,0.25535327844653377]},"falha_nova":{"valor":0.00010666666666666667,"ic":[0.0,0.0004947565684506669]},"uma_olhada":{"valor":0.24905999999999998,"ic":[0.23050765081708116,0.26949883498510835]}}},{"n":300,"piora":{"nota":{"valor":0.005246666666666668,"ic":[0.004092381098631099,0.006683750719209584]},"falha_nova":{"valor":0.0,"ic":[0.0,0.0]},"uma_olhada":{"valor":0.0116,"ic":[0.009963765864497421,0.013523038056968618]}},"igual ou melhor":{"nota":{"valor":0.8211066666666668,"ic":[0.804636001910451,0.8344598741686247]},"falha_nova":{"valor":0.0016066666666666668,"ic":[2.8341288782816317e-06,0.00560675003173241]},"uma_olhada":{"valor":0.8866866666666666,"ic":[0.8681209074633605,0.9034948517722564]}},"piora pequena":{"nota":{"valor":0.2002733333333333,"ic":[0.18775298614620228,0.21276872622155643]},"falha_nova":{"valor":3.3333333333333335e-05,"ic":[0.0,0.0001649188561502223]},"uma_olhada":{"valor":0.31210666666666664,"ic":[0.28853548282689395,0.3365685188947582]}}},{"n":500,"piora":{"nota":{"valor":0.0008666666666666667,"ic":[0.0005638499269060321,0.001241723574114312]},"falha_nova":{"valor":0.0,"ic":[0.0,0.0]},"uma_olhada":{"valor":0.008906666666666667,"ic":[0.007458116515172603,0.0106706666137248]}},"igual ou melhor":{"nota":{"valor":0.8531666666666666,"ic":[0.8360768226263471,0.8670557136381801]},"falha_nova":{"valor":0.0010933333333333333,"ic":[0.0,0.004601281442809678]},"uma_olhada":{"valor":0.9636,"ic":[0.9541432845500912,0.9712035988095623]}},"piora pequena":{"nota":{"valor":0.15467333333333336,"ic":[0.14283522920496605,0.16787403001303913]},"falha_nova":{"valor":0.0,"ic":[0.0,0.0]},"uma_olhada":{"valor":0.40926,"ic":[0.37894465256256754,0.4403297273274878]}}},{"n":1000,"piora":{"nota":{"valor":1.3333333333333333e-05,"ic":[0.0,5.414568648733772e-05]},"falha_nova":{"valor":0.0,"ic":[0.0,0.0]},"uma_olhada":{"valor":0.006280000000000001,"ic":[0.005058886054421769,0.007829842607240019]}},"igual ou melhor":{"nota":{"valor":0.8903866666666667,"ic":[0.874336814665085,0.904579628737122]},"falha_nova":{"valor":0.0007999999999999999,"ic":[0.0,0.004186570495196816]},"uma_olhada":{"valor":0.9970399999999999,"ic":[0.9955632146601815,0.998204606563954]}},"piora pequena":{"nota":{"valor":0.10358,"ic":[0.09255391997837253,0.11548557634299741]},"falha_nova":{"valor":0.0,"ic":[0.0,0.0]},"uma_olhada":{"valor":0.55894,"ic":[0.5247277482367105,0.5929097540937164]}}}],"borda":0.04979007633587787,"custo_por_tarefa":{"sistemas":39,"mediana":0.333652748,"menor":0.0280763028,"maior":1.131270447}},"max":1000,"saida":"## Portão: barrar\n\nAtual 71,4%, candidata 66,6%, em 500 casos comuns.\nDepois de 350 casos, a diferença está entre -9,4 e -0,3 pontos. A margem aceita é de -5,0.","prova":"Peguei 178 sistemas reais, com 500 tarefas cada, e sorteei 1.500 pares em que a candidata é de 5 a 10 pontos pior.","prova_nota":"Cada par foi avaliado 100 vezes, com casos sorteados. Aqui o Portão dá uma olhada só, para comparar com o mesmo número de casos. Olhando a cada 50, até 1.000, passam 0,65% das pioras (faixa de 0,53% a 0,78%). Quando a piora é do tamanho exato da margem, passam 5,0%, como o cálculo prometia. Com 300 casos, a regra da nota também quase não deixa piora passar, mas barra 18% das versões boas. A regra “nenhuma falha nova” é pior nisso: com 100 casos, barra 99% das versões boas.","limites":["Agente repetido muda de resposta. No tau-bench, a mesma versão, com as mesmas 115 tarefas de loja, muda de resultado em 43% delas entre repetições. Comparada consigo mesma, a nota “cai” em 42% a 48% das vezes.","Com 50 ou 100 tarefas, o Portão quase sempre responde “faltam casos”. Repetir os mesmos casos não resolve. É preciso caso novo.","Uma piora menor que a margem de 5 pontos passa em cerca de metade das vezes (48%). Se isso importa, use margem menor e mais casos.","Ele só mede o que os seus casos cobrem. Falha que ninguém testou continua invisível.","Se a nota vem de outro LLM, o erro desse juiz entra na conta sem aviso.","O teste usou tarefas de programação e de atendimento em inglês, e considerou as 500 tarefas como o mundo inteiro."]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('dados').textContent),$=i=>document.getElementById(i),nf=(x,c=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c}),pc=(x,c=0)=>nf(x*100,c)+'%',us=(x,c=0)=>'US$ '+nf(x,c),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,sin=(x,c=1)=>(x>0?'+':x<0?'−':'')+nf(Math.abs(x),c);
+const S=D.sistemas.map(s=>({n:s[0],v:[...s[1]].flatMap(h=>[8,4,2,1].map(b=>parseInt(h,16)&b?1:0)).slice(0,500)}));
+for(const k of['sa','sb'])$(k).innerHTML=S.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');$('sa').value=D.par[0];$('sb').value=D.par[1];
+const cv=$('gr'),g=cv.getContext('2d');let W,H,C,L,q,dpr,ordem=[],dif=[],mostra=0,roda=0,fim=null,vez=0;
+function mede(){W=cv.clientWidth;C=W<560?20:40;q=W/C;L=Math.ceil(500/C);H=q*L;dpr=Math.min(devicePixelRatio||1,2);cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr}
+function pinta(){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);for(let k=0;k<500;k++){const x=(k%C)*q,y=Math.floor(k/C)*q,d=dif[k];g.fillStyle=k>=mostra?'#0a302a':d<0?'#ff5a4d':d>0?'#fff':'#0d5a4f';const m=k<mostra&&d?1:q*.14+1;g.fillRect(x+m,y+m,q-2*m,q-2*m)}
+ if(fim&&mostra>=fim.n&&fim.n<500){const y=Math.floor(fim.n/C)*q;g.fillStyle='#fff';if(fim.n%C===0)g.fillRect(0,y-1.5,W,3)}}
+function faixa(){const t=fim.trilha.filter(p=>p.n<=mostra),X=n=>34+n/500*298,lim=.16,Y=v=>78-Math.max(-lim,Math.min(lim,v))/lim*66;let s=`<rect x="34" y="${Y(-.05)}" width="298" height="${Y(-lim)-Y(-.05)}" fill="#ff5a4d" opacity=".2"/><path d="M34 ${Y(0)}H332" stroke="#ffffff70"/><path d="M34 ${Y(-.05)}H332" stroke="#ff5a4d" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="${Y(0)+5}" font-size="13" fill="#fff">0</text><text x="0" y="${Y(-.05)+9}" font-size="13" fill="#ff9c93">−5</text>`;
+ for(const n of[100,200,300,400,500])s+=`<text x="${X(n)}" y="166" font-size="13" fill="#b5d6cf" text-anchor="${n===500?'end':'middle'}">${n}</text>`;
+ if(t.length){s+=t.map(p=>`<path d="M${X(p.n)} ${Y(p.baixo)}V${Y(p.alto)}" stroke="#00c2a8" stroke-width="9" opacity=".55"/><circle cx="${X(p.n)}" cy="${Y(p.dif)}" r="4.5" fill="#fff"/>`).join('')}$('vg').innerHTML=s}
+function texto(){const ac=mostra>=fim.n,u=[...fim.trilha].reverse().find(p=>p.n<=mostra);$('vb').textContent=ac?{liberar:'Liberar',barrar:'Barrar','faltam casos':'Faltam casos'}[fim.decisao]:`${mostra} casos`;$('vb').style.color=ac?{liberar:'#00c2a8',barrar:'#ff5a4d'}[fim.decisao]||'#fff':'#fff';
+ $('vp').textContent=ac?`Decidiu com ${fim.n} casos. `+(u?`A diferença está entre ${sin(u.baixo*100)} e ${sin(u.alto*100)} pontos.`:''):'Olhando a cada 50 casos.';
+ const d10=dif.slice(0,10).reduce((a,b)=>a+b,0),real=dif.reduce((a,b)=>a+b,0)/5;$('vz').textContent=ac?`Com só os 10 primeiros casos, a regra “a nota não caiu” diria ${d10>=0?'liberar':'barrar'}. Nas 500 tarefas, a diferença foi de ${sin(real)} pontos.`:''}
+function novo(){vez++;const a=S[$('sa').value].v,b=S[$('sb').value].v;ordem=[...Array(500).keys()];for(let i=499;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ordem[i],ordem[j]]=[ordem[j],ordem[i]]}dif=ordem.map(i=>b[i]-a[i]);fim=PORTAO.decidir(dif,{maximo:500});mostra=calmo?fim.n:0;cancelAnimationFrame(roda);const t0=performance.now();
+ (function passo(z){mostra=calmo?fim.n:Math.min(fim.n,Math.floor(Math.max(0,(z||t0)-t0)/11));pinta();faixa();texto();if(mostra<fim.n)roda=requestAnimationFrame(passo)})()}
+$('ro').onclick=$('sa').onchange=$('sb').onchange=novo;let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;mede();pinta()}});mede();novo();
+
+/* ganho */
+const F=D.r.faixas,cu=D.r.curva,c10=cu.find(c=>c.n===10);
+$('ns').innerHTML=[[pc(c10.piora.nota.valor),`das pioras de 5 a 10 pontos passam quando a equipe olha a nota de 10 casos`],[pc(F.piora.libera.valor,1),`passam pelo Portão. Ele libera ${pc(F['igual ou melhor'].libera.valor)} das versões iguais ou melhores`],[nf(F['igual ou melhor'].casos.valor),`casos em média até liberar uma versão boa, de ${nf(D.max)} planejados`]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const med=D.r.custo_por_tarefa,eco=D.max-F['igual ou melhor'].casos.valor,preco=()=>Math.pow(10,-2.5+$('k1').value/100*3.2);
+const calc=()=>{const p=preco(),v=+$('k2').value;$('o1').textContent=us(p,p<1?3:2);$('o2').textContent=v;$('r1').textContent=us(eco*p*v);$('r2').textContent=`a menos por mês em avaliação, contra rodar sempre os ${nf(D.max)} casos`};$('k1').value=Math.round((Math.log10(med.mediana)+2.5)/3.2*100);$('k1').oninput=$('k2').oninput=calc;calc();
+$('cn').textContent=`Cenário, não resultado obtido. O número de casos vem do teste. O custo começa em ${us(med.mediana,2)}, a mediana do que ${med.sistemas} sistemas publicaram por tarefa de programação, com faixa de ${us(med.menor,2)} a ${us(med.maior,2)}. Uma pergunta simples de atendimento custa bem menos.`;
+
+/* curva */
+{const E=innerWidth<620,w=E?380:1200,h=E?340:440,l=40,b=40,ns=cu.map(c=>c.n),X=n=>l+(Math.log10(n)-1)/2*(w-l-(E?20:150)),Y=v=>h-b-v/.5*(h-b-24);let s='';for(const v of[0,.1,.2,.3,.4,.5])s+=`<path d="M${l} ${Y(v)}H${w-(E?14:140)}" stroke="#d3e6e2"/><text x="0" y="${Y(v)+5}" font-size="14" fill="#44605b">${v*100}%</text>`;ns.forEach(n=>{if(!E||[10,50,200,1000].includes(n))s+=`<text x="${X(n)}" y="${h-10}" font-size="15" fill="#44605b" text-anchor="middle">${nf(n)}</text>`});
+ const li=(k,c)=>`<path d="M${cu.map(p=>X(p.n)+' '+Y(p.piora[k].valor)).join('L')}" fill="none" stroke="${c}" stroke-width="5"/>`+cu.map(p=>`<circle cx="${X(p.n)}" cy="${Y(p.piora[k].valor)}" r="6" fill="${c}"/>`).join('');
+ s+=li('nota','#ff5a4d')+li('uma_olhada','#009e88');[10,20,50,100].forEach(n=>{const p=cu.find(c=>c.n===n);s+=`<text x="${X(n)+12}" y="${Y(p.piora.nota.valor)-8}" font-size="${E?15:18}" font-weight="700" fill="#c93227">${pc(p.piora.nota.valor)}</text>`});
+ s+=`<text x="${X(E?28:30)}" y="${Y(.41)}" font-size="${E?16:20}" font-weight="700" fill="#c93227">A nota não caiu</text><text x="${X(E?330:200)}" y="${Y(.055)}" font-size="${E?16:20}" font-weight="700" fill="#007a69">Portão</text>`;$('cu').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Parte das pioras liberadas por cada regra conforme o número de casos">${s}</svg>`}
+$('pt').textContent=D.prova;$('pn').textContent=D.prova_nota;$('lm').innerHTML=D.limites.map(x=>`<li>${x}</li>`).join('');$('sd').textContent=D.saida;
+
+/* resultados da pessoa */
+function le(t){const r=new Map;t.split(/\n/).forEach((l,i)=>{if(!l.trim())return;let c,n,k=false;if(l.trim()[0]==='{'){try{const j=JSON.parse(l);c=String(j.caso);n=+j.nota;k=!!j.critico}catch{throw Error(`Linha ${i+1}: não entendi.`)}}else{const p=l.split(/[,;\t]/).map(x=>x.trim());c=p[0];n=parseFloat(p[1]);k=p[2]==='*'}if(!c||!(n>=0&&n<=1))throw Error(`Linha ${i+1}: preciso de um nome e uma nota de 0 a 1.`);const o=r.get(c)||{n:[],k:false};o.n.push(n);o.k=o.k||k;r.set(c,o)});return r}
+const me=v=>v.reduce((a,b)=>a+b,0)/v.length;
+$('ju').onclick=()=>{const R=$('rs');R.replaceChildren();const p=(t,b)=>{const e=document.createElement(b?'b':'p');e.textContent=t;R.append(e)};R.style.borderColor='#06231f';try{const A=le($('ta').value),B=le($('tb').value),c=[...A.keys()].filter(k=>B.has(k));if(!c.length)throw Error('Não achei nenhum caso com o mesmo nome nas duas listas.');
+ for(let i=c.length-1,s=12345;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=s%(i+1);[c[i],c[j]]=[c[j],c[i]]}const d=c.map(k=>me(B.get(k).n)-me(A.get(k).n)),r=PORTAO.decidir(d,{}),cr=c.filter(k=>(A.get(k).k||B.get(k).k)&&Math.min(...B.get(k).n)<1);
+ if(cr.length){p('Barrar',1);R.style.borderColor='#ff5a4d';p(`Caso crítico falhou: ${cr.slice(0,5).join(', ')}. Um basta.`);return}
+ p({liberar:'Liberar',barrar:'Barrar','faltam casos':'Faltam casos'}[r.decisao],1);R.style.borderColor={liberar:'#00c2a8',barrar:'#ff5a4d'}[r.decisao]||'#06231f';const u=r.trilha[r.trilha.length-1];p(`Diferença média de ${sin(me(d)*100)} pontos em ${c.length} casos comuns.`+(u?` Com ${u.n} casos, a faixa vai de ${sin(u.baixo*100)} a ${sin(u.alto*100)}.`:''));
+ if(r.decisao==='faltam casos')p(c.length<50?'O Portão só começa a decidir com 50 casos.':'Ainda não dá para separar piora de sorte. No teste com sistemas reais, a decisão veio com cerca de 300 casos.')}catch(e){p(e.message)}};
+$('ex').onclick=()=>{const a=S[D.par[0]].v,b=S[D.par[1]].v,l=(v)=>v.slice(0,500).map((x,i)=>`tarefa-${i+1}, ${x}`).join('\n');$('ta').value=l(a);$('tb').value=l(b);$('ju').click()};
+}
+</script>
+</body>
+</html>

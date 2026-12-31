@@ -1,0 +1,27 @@
+name: Portão de liberação para LLM
+description: Compara a versão candidata com a atual, caso a caso, e barra a publicação se houver piora.
+inputs:
+  atual: {description: JSONL com o resultado da versão no ar, required: true}
+  candidata: {description: JSONL com o resultado da versão nova, required: true}
+  margem: {description: Piora máxima aceita (0.05 = 5 pontos), default: "0.05"}
+  aceitar-duvida: {description: "true deixa seguir quando faltam casos", default: "false"}
+outputs:
+  decisao: {description: "liberar, barrar ou faltam casos", value: "${{ steps.p.outputs.decisao }}"}
+runs:
+  using: composite
+  steps:
+    - id: p
+      shell: bash
+      env:
+        ATUAL: ${{ inputs.atual }}
+        CANDIDATA: ${{ inputs.candidata }}
+        MARGEM: ${{ inputs.margem }}
+        DUVIDA: ${{ inputs.aceitar-duvida }}
+      run: |
+        set +e
+        python3 "$GITHUB_ACTION_PATH/portao.py" "$ATUAL" "$CANDIDATA" --margem "$MARGEM" | tee -a "$GITHUB_STEP_SUMMARY"
+        c=${PIPESTATUS[0]}
+        case $c in 0) d="liberar";; 1) d="barrar";; 2) d="faltam casos";; *) d="erro";; esac
+        echo "decisao=$d" >> "$GITHUB_OUTPUT"
+        if [ "$c" = 2 ] && [ "$DUVIDA" = true ]; then exit 0; fi
+        exit $c

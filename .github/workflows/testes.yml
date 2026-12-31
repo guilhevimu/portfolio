@@ -1,7 +1,7 @@
 name: testes
 on:
   push:
-    paths: ["vendas/**", "drone/**", "lorcana/**", "prio/**", "sisdrones/**", ".github/workflows/testes.yml"]
+    paths: ["vendas/**", "drone/**", "lorcana/**", "prio/**", "sisdrones/**", "portao/**", ".github/workflows/testes.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -67,3 +67,47 @@ jobs:
           python -c "
           import json; r = json.load(open('/tmp/r.json')); assert r['situacao'] == 'pronta' and not r['plano']['violacoes'], r
           print(len(r['plano']['ordem']), 'obras na fila,', len(r['plano']['fora']), 'para depois')"
+  portao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r portao/requirements.txt
+      - run: python -m pytest -q portao
+      - name: Refaz o teste e compara com o gravado
+        working-directory: portao
+        run: |
+          cp dados/resultado.json /tmp/antes.json && python experimento.py > /dev/null
+          python -c "
+          import json
+          a, b = json.load(open('/tmp/antes.json')), json.load(open('dados/resultado.json'))
+          def igual(x, y):
+              if isinstance(x, dict): return x.keys() == y.keys() and all(igual(x[k], y[k]) for k in x)
+              if isinstance(x, list): return len(x) == len(y) and all(map(igual, x, y))
+              return abs(x - y) < 1e-6 if isinstance(x, float) else x == y
+          assert igual(a, b); print('igual ao gravado')"
+      - name: Cria duas versões de exemplo
+        run: |
+          python -c "
+          import json, random
+          r = random.Random(1); a = [int(r.random() < .7) for _ in range(800)]
+          for n, v in (('atual', a), ('igual', a), ('pior', [int(x and r.random() < .8) for x in a])):
+              open(f'/tmp/{n}.jsonl', 'w').write(''.join(json.dumps({'caso': str(i), 'nota': x}) + chr(10) for i, x in enumerate(v)))"
+      - id: boa
+        uses: ./portao
+        with: {atual: /tmp/atual.jsonl, candidata: /tmp/igual.jsonl}
+      - id: ruim
+        continue-on-error: true
+        uses: ./portao
+        with: {atual: /tmp/atual.jsonl, candidata: /tmp/pior.jsonl}
+      - name: A versão pior tem que ser barrada
+        run: test "${{ steps.boa.outputs.decisao }}" = liberar && test "${{ steps.ruim.outcome }}" = failure
+  sisdrones:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r sisdrones/requirements-teste.txt
+      - run: python -m pytest -q sisdrones
