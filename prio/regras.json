@@ -1,6 +1,7 @@
 {
   "meses": 12,
   "horizonte_valor": 24,
-  "genetico": {"populacao": 16, "geracoes": 40, "filhos": 4, "busca_inicial": 8000, "busca_passos": 8000, "calor": 0.001, "parada": 15},
+  "partida_relaxada": true,
+  "genetico": {"populacao": 16, "geracoes": 40, "filhos": 4, "busca_inicial": 3000, "busca_passos": 8000, "calor": 0.001, "parada": 10, "cruzamento": "exato", "livres": 40, "segundos_filho": 1.0},
   "exato": {"segundos": 60}
 }

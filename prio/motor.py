@@ -3,8 +3,9 @@ import json, time
 from pathlib import Path
 import numpy as np
 from numba import njit
+import exato
 
-CFG = json.loads((Path(__file__).parent / "regras.json").read_text())
+CFG = json.loads((Path(__file__).parent / "regras.json").read_text(encoding="utf-8"))
 
 
 def matriz(c):
@@ -39,7 +40,7 @@ def matriz(c):
 CAMPOS = ("H", "T", "custo", "valor", "dur", "eq", "reg", "sub", "exp", "prazo", "dep", "alt", "fixo", "orc", "cap", "seca", "nsub", "nalt", "urg")
 
 
-@njit(cache=True)
+@njit(inline="always")
 def _cabe(i, s, H, custo, dur, eq, reg, sub, exp, orc, cap, seca, sube):
     f = s + dur[i]
     if f > H:
@@ -141,7 +142,7 @@ def _poe(i, s, sinal, ini, orc, cap, sube, usada, custo, dur, eq, reg, sub, alt)
     ini[i] = s if sinal > 0 else -1
 
 
-@njit(cache=True)
+@njit(inline="always")
 def _pode(i, s, ini, orc, cap, sube, usada, H, custo, dur, eq, reg, sub, exp, prazo, dep, alt, seca):
     """Cabe sem mexer em nada, inclusive dependência, alternativa e prazo."""
     if s < 0 or (prazo[i] >= 0 and s + dur[i] > prazo[i]) or (alt[i] >= 0 and usada[alt[i]] > 0):
@@ -315,14 +316,15 @@ def _da_fracao(fr, d, r):
 
 
 def genetico(d, semente=0, cfg=None, avisa=None, fracao=None):
-    """População de planos. A cada geração: torneio, cruzamento, busca local no filho e troca do pior se o filho for melhor e diferente."""
+    """População de planos. Filho: onde os pais concordam, fica; onde discordam, a melhor combinação (programação inteira pequena).
+    Com cruzamento "sorteio", o filho herda por sorteio e passa pela busca local."""
     g = {**CFG["genetico"], **(cfg or {})}
     n, r, t0 = len(d["custo"]), np.random.default_rng(semente), time.time()
     arg = [d[k] for k in CAMPOS]
     _semear(int(semente) + 1)
     P, f = [], []
     base = ordem_simples(d)
-    for k in range(g["populacao"]):  # a primeira geração parte da planilha, com a ordem cada vez mais embaralhada
+    for k in range(g["populacao"]):  # parte da planilha, com a ordem cada vez mais embaralhada
         pos = np.empty(n)
         pos[base] = np.arange(n)
         if fracao is not None and k % 2:  # metade nasce sorteando o mês de cada obra pela solução relaxada
@@ -334,13 +336,30 @@ def genetico(d, semente=0, cfg=None, avisa=None, fracao=None):
         esc = 0.004 * abs(v if v > 0 else 1e4)
         x, v = _busca(x, g["busca_inicial"], esc, esc / 100, *arg)
         P.append(x); f.append(v)
+    razao = d["valor"] / d["custo"]
     hist, parado = [max(f)], 0
     for ger in range(g["geracoes"]):
         for _ in range(g["filhos"]):
             a, b = (min(r.integers(0, len(P), 2), key=lambda k: -f[k]) for _ in range(2))
-            x, v = _cruza(P[a], P[b], *arg)
-            esc = g["calor"] * max(f)
-            x, v = _busca(x, g["busca_passos"], esc, esc / 100, *arg)
+            if g.get("cruzamento") == "exato":
+                x = P[a] if f[a] >= f[b] else P[b]
+                livre = P[a] != P[b]
+                falta = g["livres"] - int(livre.sum())
+                if falta > 0:  # mutação: solta mais obras, de preferência perto do corte entre entrar e ficar de fora
+                    p = np.exp(-np.abs(np.log(razao / np.median(razao[x >= 0]))) * 0.7) * ~livre
+                    livre[r.choice(n, min(falta, int((p > 0).sum())), replace=False, p=p / p.sum())] = True
+                elif falta < -g["livres"]:
+                    q = np.flatnonzero(livre)
+                    livre[r.choice(q, len(q) - 2 * g["livres"], replace=False)] = False
+                e = exato.resolver(d, g["segundos_filho"], livre=livre, base=x, folga=1e-3)
+                if e["valor"] is None:
+                    continue
+                x = e["inicio"]
+                v = _valor(x, d["T"], d["valor"], d["dur"], d["prazo"])
+            else:
+                x, v = _cruza(P[a], P[b], *arg)
+                esc = g["calor"] * max(f)
+                x, v = _busca(x, g["busca_passos"], esc, esc / 100, *arg)
             if any(np.array_equal(x, y) for y in P):
                 continue
             pior = int(np.argmin(f))
@@ -350,7 +369,7 @@ def genetico(d, semente=0, cfg=None, avisa=None, fracao=None):
         hist.append(max(f))
         if avisa:
             avisa(ger, max(f))
-        if parado >= g["parada"]:
+        if parado >= g["parada"] or time.time() - t0 > g.get("segundos", 1e9):
             break
     k = int(np.argmax(f))
     ini = P[k]
