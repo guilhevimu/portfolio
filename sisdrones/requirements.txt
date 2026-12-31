@@ -1,0 +1,12 @@
+numpy
+opencv-python-headless
+torch
+torchvision
+loguru
+thop
+pycocotools
+psutil
+ninja
+tabulate
+onnx
+onnxruntime
