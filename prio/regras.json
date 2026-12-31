@@ -1,0 +1,6 @@
+{
+  "meses": 12,
+  "horizonte_valor": 24,
+  "genetico": {"populacao": 16, "geracoes": 40, "filhos": 4, "busca_inicial": 8000, "busca_passos": 8000, "calor": 0.001, "parada": 15},
+  "exato": {"segundos": 60}
+}
